@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welkomstpakket De Jonge Renner</title>
+<meta name="claude:search" content="Welkomstpakket voor ouders van jeugdleden van een wielervereniging, als website met losse onderwerpen. Ouders volgen een leesroute of zoeken op onderwerp: trainingsopzet, verzetten per categorie, kleding, ziekte, hitte en kou, groei, core-stability, wedstrijden en een noodplan. Met een kledingwijzer, verzetcheck en beslishulp bij ziekte, in rood, wit en grasgroen zoals een veldritparcours.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: een warm, duidelijk naslagwerk voor ouders die nieuw zijn in de wielersport
+   IDEA een veldritparcours: rood-wit lint, gras, modder, startboog; elk onderwerp is een post langs de route
+   PICTURE een getekend parcours in de Warande-bossen met startboog; verder de trainingsstrook en de seizoensbalk
+   COLOUR wit, inkt groenzwart, lintrood als accent, grasgroen als steun, modderbruin spaarzaam
+   TYPE Barlow Condensed 800 (rugnummer-letters) + Barlow
+   LAYOUT kopbalk met zoeken en noodknop; titel en twee ingangen boven het parcours; rubrieken in kolommen; op de telefoon alles onder elkaar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1410);--ink:light-dark(#16201a,#e9efe9);--mute:light-dark(#56635a,#a6b3a9);--line:light-dark(#dde5de,#2a362d);--tint:light-dark(#eef6ee,#152018);--red:light-dark(#cf2329,#ff6a6a);--redbg:light-dark(#cf2329,#c8262c);--green:light-dark(#2f7a3b,#6cc57a);--mud:light-dark(#8a5a35,#a8774f);--sky1:light-dark(#bfe0f5,#14243a);--sky2:light-dark(#eef7fd,#0e1410);--tree1:light-dark(#2c6534,#1b4022);--tree2:light-dark(#3d8644,#245a2c);--field1:light-dark(#9ccd86,#2d5b30);--field2:light-dark(#76b464,#21452a);--ph:light-dark(#fff1a8,#463d0e);--phink:light-dark(#4f4100,#ffe98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.05;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.ph{background:var(--ph);color:var(--phink);border:1px dashed currentColor;border-radius:4px;padding:0 .35em;font-weight:500}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.top,.sos,.pager,.mark{display:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand b{font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:800;line-height:1}
+.brand small{display:block;color:var(--mute);font-size:13px;line-height:1.2}
+.logo{width:46px;height:46px;border-radius:50%;background:#fff;flex:none}
+.coord{display:flex;gap:16px;align-items:center;background:var(--tint);border-radius:12px;padding:16px 20px;margin:18px 0}
+.coord img{width:72px;height:72px;border-radius:50%;background:#fff;flex:none}
+.coord p{margin:2px 0}
+.search{display:flex;align-items:center;flex:1 1 150px;max-width:340px}
+.search input{width:100%;height:44px;border:1px solid var(--line);border-radius:22px;padding:0 16px;background:var(--tint)}
+.sosbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;background:var(--redbg);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.sosbtn svg{width:18px;height:18px}
+@media(max-width:600px){.top .sosbtn{display:none}.search{max-width:none;order:3;flex-basis:100%}}
+.sos{position:fixed;right:16px;bottom:16px;z-index:30;display:none;box-shadow:0 4px 14px rgb(0 0 0/.25)}
+@media(max-width:600px){.sos{display:inline-flex}}
+</style>
+<header class="top"><div class="in">
+  <a class="brand" href="#"><img class="logo" src="logo.png" alt="Logo WV De Jonge Renner" width="46" height="46"><span><b>Welkom bij de jeugd</b><small>WV De Jonge Renner, Oosterhout</small></span></a>
+  <label class="search"><span class="sr" style="position:absolute;left:-9999px">Zoeken</span><input id="q" type="search" placeholder="Zoek: verzet, koorts, kleding…" autocomplete="off"></label>
+  <a class="sosbtn" href="#noodplan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>Noodgeval</a>
+</div></header>
+<a class="sosbtn sos" href="#noodplan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>Noodgeval</a>
+
+<style>
+.hero{background:linear-gradient(var(--tint),var(--bg))}
+.hero.band{padding-bottom:12px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.hero h1{font-size:clamp(36px,5.4vw,58px);margin:0 0 10px}
+.hero p{max-width:62ch;margin:0;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:24px;border:2px solid var(--ink);text-decoration:none;font-weight:700;background:none;cursor:pointer}
+.btn.red{background:var(--redbg);border-color:var(--redbg);color:#fff}
+.course{position:relative;height:clamp(200px,26vw,300px);margin-top:24px;border-radius:14px;overflow:hidden}
+.course svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.rubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+@media(max-width:900px){.rubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rubs{grid-template-columns:minmax(0,1fr)}}
+.rub h2{font-size:26px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.rub h2 i{width:14px;height:14px;border-radius:50%;background:var(--red);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 18%,transparent)}
+.rub>p{color:var(--mute);margin:0 0 8px;font-size:15px}
+.rub ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rub li a{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+.rub li a:hover b{color:var(--red)}
+.rub li b{font-weight:600}
+.rub li span{color:var(--mute);font-size:14px;text-align:right}
+.ok{color:var(--green);font-weight:700}
+</style>
+<main id="app"></main>
+
+<style>
+.page{max-width:820px;margin:0 auto}
+.crumb{color:var(--mute);font-size:15px;margin-bottom:6px}
+.crumb a{text-decoration:none;font-weight:600;color:var(--red)}
+.page h1{font-size:clamp(34px,5vw,50px);margin:0 0 8px}
+.lead{font-size:18.5px;margin:0 0 20px;color:var(--mute)}
+.page h3{font-size:24px;margin:30px 0 8px}
+.page p,.page li{max-width:68ch}
+.page ul,.page ol{padding-left:1.3em}
+.page li{margin:4px 0}
+.box{background:var(--tint);border-radius:12px;padding:16px 20px;margin:18px 0}
+.box.warn{background:none;border:2px solid var(--red)}
+.box.warn strong:first-child{color:var(--red)}
+.box p{margin:6px 0}
+.tbl{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src{font-size:14px;color:var(--mute)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:18px;border-top:2px solid var(--ink)}
+.pager a{text-decoration:none;font-weight:700}
+.mark{margin-top:20px}
+.mark.done{border-color:var(--green);color:var(--green)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;font-weight:700}.stack td:empty{display:none}}
+/* training strip */
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:18px 0 8px}
+.strip div{padding:14px 12px;color:#fff;border-radius:6px;min-height:120px}
+.strip b{display:block;font:800 clamp(17px,2.3vw,21px)/1.05 "Barlow Condensed",sans-serif;margin-bottom:6px;hyphens:auto;overflow-wrap:anywhere}
+.strip small{font-size:14px;line-height:1.35;display:block}
+@media(max-width:640px){.strip{grid-template-columns:minmax(0,1fr)}.strip div{min-height:0}}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.groups div{border:2px solid var(--ink);border-radius:10px;padding:10px 14px}
+.groups b{font:800 32px/1 "Barlow Condensed",sans-serif;display:block}
+/* season bar */
+.season{margin:18px 0 6px}
+.sbar{display:flex;height:58px;border-radius:8px;overflow:hidden}
+.sbar div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;overflow:hidden;white-space:nowrap}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute);margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px}
+/* tools */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;background:var(--tint);border-radius:14px;padding:20px;margin:18px 0}
+@media(max-width:680px){.tool{grid-template-columns:minmax(0,1fr)}}
+.tool label{display:block;font-weight:600;margin:10px 0 4px}
+.tool select,.tool input[type=number]{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg)}
+.tool input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{margin:0}
+.seg input{position:absolute;opacity:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:22px;cursor:pointer;font-weight:600}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.big{font:800 clamp(48px,9vw,72px)/1 "Barlow Condensed",sans-serif}
+.res ul{list-style:none;padding:0;margin:10px 0 0}
+.res li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.res li b{color:var(--mute);font-weight:600}
+.verdict{font:800 26px/1.1 "Barlow Condensed",sans-serif;margin:8px 0}
+.good{color:var(--green)}.bad{color:var(--red)}
+.meter{height:14px;border-radius:7px;background:var(--line);position:relative;margin:14px 0 4px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
+.meter em{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+.q{font:800 26px/1.15 "Barlow Condensed",sans-serif;margin:4px 0 8px}
+.trainers{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:18px 0}
+.tr{border:1px solid var(--line);border-radius:12px;padding:16px}
+.av{width:64px;height:64px;border-radius:50%;background:var(--tint);border:2px dashed var(--mute);display:grid;place-items:center;color:var(--mute);font-size:13px;margin-bottom:10px}
+.tr p{margin:4px 0;font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding:4px 0 10px 48px!important;max-width:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;background:var(--redbg);color:#fff;display:grid;place-items:center;font:800 19px/1 "Barlow Condensed",sans-serif}
+.call{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--redbg);color:#fff;border-radius:14px;padding:16px 20px;margin:16px 0}
+.call .big{font-size:64px}
+.glos dt{font-weight:700;margin-top:10px}
+.glos dd{margin:0 0 0 0;color:var(--mute)}
+.route li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);max-width:none}
+.route{list-style:none;padding:0!important;border-top:2px solid var(--ink)}
+.route a{font-weight:700;text-decoration:none}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:var(--green)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+</style>
+<footer class="band"><div class="wrap">Welkomstpakket jeugd WV De Jonge Renner. Vragen over de site of een fout gezien? Mail jeugdcoördinator Floris van Miert: <a href="mailto:jeugd@dejongerenner.nl">jeugd@dejongerenner.nl</a>. De informatie over gezondheid is algemeen en vervangt geen advies van een huisarts.</div></footer>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+/* =====================================================================
+   TEKSTEN VAN DE SITE
+   Elk onderwerp is één blok: id (voor de link), r (rubriek), t (titel),
+   k (korte omschrijving), h (de tekst in HTML).
+   Gele vakjes (class="ph") zijn nog in te vullen.
+   ===================================================================== */
+const KALENDER='https://docs.google.com/spreadsheets/d/1_AIu9mE5exUa4xcBhDqlYmwXMDi-fwOlcI7rZLM_BN8/edit?usp=sharing';
+const P=t=>'<span class="ph">invullen: '+t+'</span>';
+const APP='de WhatsApp-groep <b>JEGG-SKIL-DJR jeugd</b>';
+const ADRES='Bredaseweg 119, 4904 SB Oosterhout';
+const MAPS='https://www.google.com/maps/search/?api=1&query=Bredaseweg+119+4904+SB+Oosterhout';
+
+const RUBRIEKEN=[
+ {id:'club',t:'De club',k:'Wie we zijn, hoe een training gaat en wie wat doet'},
+ {id:'ontwikkeling',t:'Ontwikkeling',k:'Doelen, groei, core-stability en gezond sporten'},
+ {id:'materiaal',t:'Fiets en kleding',k:'De fiets, verzetten, kleding en de wielertaal'},
+ {id:'weer',t:'Weer en gezondheid',k:'Ziek, hitte, kou en vallen'},
+ {id:'wedstrijd',t:'Wedstrijden',k:'Je eerste wedstrijd en langs de lijn staan'},
+ {id:'veilig',t:'Veiligheid',k:'Noodplan De Warande, sociale veiligheid, verkeer'}
+];
+
+const LEESROUTE=['training','praktisch','rollen','fiets','kleding','ziek','vallen','noodplan','wedstrijd','langsdelijn'];
+
+const M=[
+/* ---------------- DE CLUB ---------------- */
+{id:'doel',r:'club',t:'Waar wij voor staan',k:'Ontwikkeling van kinderen, en leren jezelf te ontwikkelen',h:`
+<p class="lead">Bij de jeugd van De Jonge Renner draait het om ontwikkeling. Niet om wie er vandaag wint, maar om wie er over een jaar beter fietst, slimmer rijdt en meer plezier heeft dan nu.</p>
+<h3>Ontwikkeling boven uitslag</h3>
+<p>Kinderen groeien in verschillende tempo's. Wie op zijn tiende wint, is niet automatisch de beste renner op zijn zestiende, en andersom. Daarom kijken wij vooral naar vooruitgang: beter sturen, beter schakelen, beter in een groep rijden, beter omgaan met een tegenvaller.</p>
+<h3>Leren jezelf te ontwikkelen</h3>
+<p>Ons tweede doel is minstens zo belangrijk: kinderen leren hoe ze zelf beter worden. Dat betekent:</p>
+<ul>
+<li>zelf nadenken over wat goed ging en wat beter kan;</li>
+<li>zelf een doel kiezen voor de volgende training of wedstrijd;</li>
+<li>zelf je fiets en tas in orde maken (met hulp waar nodig);</li>
+<li>vragen durven stellen aan de trainer.</li>
+</ul>
+<p>Die vaardigheden nemen ze mee, ook als ze later iets anders gaan doen dan wielrennen.</p>
+<h3>Plezier als basis</h3>
+<p>Kinderen die het leuk vinden, blijven komen. En kinderen die blijven komen, ontwikkelen zich. Daarom eindigt elke training met een wedstrijdje en drinken we daarna samen wat in het clubhuis.</p>`},
+
+{id:'trainers',r:'club',t:'Voorstellen trainers',k:'Wie staan er op dinsdag en donderdag voor de groep',h:`
+<p class="lead">Dit zijn de trainers van de jeugd. Allemaal vrijwilligers, allemaal met hart voor de sport.</p>
+<div class="coord"><img src="logo.png" alt="" width="72" height="72"><div><p class="src">Jeugdcoördinator</p><p style="font:800 26px/1.1 'Barlow Condensed',sans-serif">Floris van Miert</p><p>Eerste aanspreekpunt voor vragen over de jeugd, lidmaatschap en wedstrijden: <a href="mailto:jeugd@dejongerenner.nl">jeugd@dejongerenner.nl</a></p></div></div>
+<div class="trainers">${[1,2,3,4,5,6].map(i=>`<div class="tr"><div class="av">foto</div><h3 style="margin:0 0 6px;font-size:22px">${P('naam trainer '+i)}</h3><p><b>Groep:</b> ${P('A, B of C')}</p><p><b>Trainer sinds:</b> ${P('jaar')}</p><p><b>Opleiding:</b> ${P('bijv. KNWU-trainersdiploma')}</p><p><b>Zelf gefietst:</b> ${P('weg, veld, mtb…')}</p><p><b>Let vooral op:</b> ${P('bijv. bochtentechniek')}</p></div>`).join('')}</div>
+<p class="src">Persoonlijke telefoonnummers zetten we bewust niet op deze site. Je bereikt de trainers via ${APP} of via de jeugdcoördinator: <a href="mailto:jeugd@dejongerenner.nl">jeugd@dejongerenner.nl</a>.</p>`},
+
+{id:'training',r:'club',t:'Zo ziet een training eruit',k:'Warming-up, techniek of interval, wedstrijdje, uitrijden',h:`
+<p class="lead">Elke training volgt dezelfde opbouw. Zo weten kinderen wat ze kunnen verwachten, en is er altijd ruimte voor leren én voor spel.</p>
+<div class="strip">
+<div style="background:#2f7a3b"><b>Warming-up</b><small>Rustig inrijden, lichaam en hoofd opwarmen.</small></div>
+<div style="background:#1f6a8a"><b>Techniek of interval</b><small>Sturen, schakelen, remmen, op- en afstappen, of korte harde blokken.</small></div>
+<div style="background:#cf2329"><b>Wedstrijdje</b><small>Toepassen wat we geoefend hebben, en gewoon lekker racen.</small></div>
+<div style="background:#5b6b60"><b>Uitrijden</b><small>Altijd een rustig rondje om af te koelen.</small></div>
+<div style="background:#8a5a35"><b>Clubhuis</b><small>Ranja, thee of water drinken en nakletsen.</small></div>
+</div>
+<h3>Drie groepen: A, B en C</h3>
+<p>We verdelen de jeugd op niveau in drie groepen. Zo is de training voor iedereen uitdagend: niet te makkelijk voor de sterkste renners, niet te zwaar voor wie net begint.</p>
+<div class="groups"><div><b>A</b>Hoogste niveau</div><div><b>B</b>Middenniveau</div><div><b>C</b>Instapniveau, voor wie nog veel aan het leren is</div></div>
+<p>De trainers bepalen wie in welke groep rijdt. Dat hangt af van niveau, niet van leeftijd. Kinderen kunnen tijdens het seizoen doorschuiven, de andere kant op mag ook. Heb je er vragen over? Spreek een trainer aan na de training.</p>
+<h3>Na de training: clubhuis en kantinedienst</h3>
+<p>Meestal drinken we na de training nog iets in het clubhuis: ranja, thee of water. Ouders helpen om de beurt met deze <b>kantinedienst</b>. Welke ouders wanneer aan de beurt zijn, staat in de kalender.</p>
+<p><a class="btn red" href="${KALENDER}" target="_blank" rel="noopener">Open de kalender met kantinediensten</a></p>
+<p class="src">Kun je niet op jouw datum? Ruil zelf met een andere ouder en geef het door via ${APP}.</p>`},
+
+{id:'praktisch',r:'club',t:'Praktisch: seizoen, tijden, afmelden',k:'Wanneer we trainen en waar je alles vindt',h:`
+<p class="lead">We trainen op <b>dinsdag en donderdag</b> op De Warande in Oosterhout. Het jaar is verdeeld in een veldritseizoen en een wegseizoen.</p>
+<div class="season" id="seasonbar"></div>
+<p class="src">Grove indeling op basis van de clubkalender 2026. De precieze data staan in de kalender.</p>
+<p><a class="btn red" href="${KALENDER}" target="_blank" rel="noopener">Open de clubkalender</a></p>
+<h3>Tijden en plek</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Wat</th><th>Details</th></tr></thead><tbody>
+<tr><td>Trainingsdagen</td><td>Dinsdag en donderdag</td></tr>
+<tr><td>Verzamelen</td><td>18.15 uur</td></tr>
+<tr><td>Training</td><td>18.30 tot 20.00 uur</td></tr>
+<tr><td>Adres</td><td><a href="${MAPS}" target="_blank" rel="noopener">${ADRES}</a></td></tr>
+<tr><td>Bij slecht weer</td><td>Soms trainen we in de zaal. Dat laten we weten via ${APP}.</td></tr>
+<tr><td>Afmelden</td><td>Bij jeugdcoördinator Floris van Miert, bij voorkeur met een WhatsApp-bericht direct aan hem (niet in de groepsapp). Lukt dat niet, mail dan naar <a href="mailto:jeugd@dejongerenner.nl">jeugd@dejongerenner.nl</a>.</td></tr>
+<tr><td>Vakanties</td><td>Geen training in de zomervakantie en rond de feestdagen, zie kalender.</td></tr>
+</tbody></table></div>
+<h3>Veld, techniek, weg</h3>
+<ul>
+<li><b>Veldrijden</b> (eind september tot en met januari): op de crossfiets, door gras, zand en modder.</li>
+<li><b>Techniek en zaal</b> (januari, februari): techniektraining op de crossfiets als voorbereiding op het wegseizoen, en zaaltraining.</li>
+<li><b>Korte pauze</b> (februari): tijd om de wegfiets in orde te maken. Check ook het verzet, want dat kan na 1 januari anders zijn.</li>
+<li><b>Wegseizoen</b> (eind februari tot half september): op de racefiets, met in de zomer onder meer ploegentijdritten.</li>
+</ul>
+<h3>Lidmaatschap en licentie</h3>
+<p>${P('soorten lidmaatschap (bijv. trainingslid en wedstrijdlid), contributie en hoe je je aanmeldt')}</p>
+<p>Vragen over lidmaatschap of licentie? Mail jeugdcoördinator Floris van Miert: <a href="mailto:jeugd@dejongerenner.nl">jeugd@dejongerenner.nl</a>.</p>
+<p>Voor KNWU-wedstrijden heeft je kind een KNWU-licentie nodig. ${P('hoe de club hierbij helpt')}</p>
+<h3>Communicatie</h3>
+<p>Nieuws, wijzigingen en afgelastingen delen we in ${APP}. Vraag de jeugdcoördinator om je toe te voegen.</p>`},
+
+{id:'rollen',r:'club',t:'Wie doet wat: trainers en ouders',k:'De verantwoordelijkheid van trainers en die van ouders',h:`
+<p class="lead">Een kind ontwikkelt zich het best als trainers en ouders elkaar aanvullen. Hieronder staat wie waarvoor zorgt.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Onderwerp</th><th>De trainers</th><th>De ouders</th></tr></thead><tbody>
+<tr><td>Training</td><td>Een veilige, uitdagende training op niveau, met een duidelijke opbouw.</td><td>Kind op tijd aanwezig, of tijdig afmelden.</td></tr>
+<tr><td>Fiets en materiaal</td><td>Korte controle bij de start; advies over maat, verzet en onderhoud.</td><td>Fiets in orde: banden, remmen, verzet. Helm altijd mee.</td></tr>
+<tr><td>Kleding</td><td>Advies bij weer en wind; bij twijfel aanpassen of stoppen.</td><td>Kleding passend bij het weer, plus reservekleding bij het veldrijden.</td></tr>
+<tr><td>Gezondheid</td><td>Opletten tijdens de training en ingrijpen bij klachten of een val.</td><td>Ziek kind thuishouden. Blessures, klachten of medicijngebruik melden.</td></tr>
+<tr><td>Coachen</td><td>Coachen op proces en ontwikkeling, tijdens trainingen en waar mogelijk bij wedstrijden.</td><td>Aanmoedigen en steunen; het coachen laten aan de trainer.</td></tr>
+<tr><td>Wedstrijden</td><td>Advies over welke wedstrijden passen; begeleiding ${P('wanneer wel / niet')}.</td><td>Inschrijven, vervoer en begeleiding op de wedstrijddag.</td></tr>
+<tr><td>Clubleven</td><td>Contact met ouders, informatie delen.</td><td>Kantinedienst, af en toe helpen bij opbouw van een parcours of een clubwedstrijd.</td></tr>
+</tbody></table></div>
+<div class="box"><p><b>Tijdens de training</b> ligt de verantwoordelijkheid bij de trainers. <b>Voor en na de training</b> ligt die bij de ouders. Haal je kind dus op tijd op, of spreek iets af met de trainer.</p></div>
+<h3>Ouders helpen mee</h3>
+<p>Een club draait op vrijwilligers. Naast de kantinedienst zoeken we geregeld ouders voor het opbouwen en afbreken van het parcours, het begeleiden van trainingen buiten De Warande en het meehelpen bij clubwedstrijden. Je ziet deze momenten terug in de kalender.</p>`},
+
+/* ---------------- ONTWIKKELING ---------------- */
+{id:'doelen',r:'ontwikkeling',t:'Doelen stellen en hoe wij coachen',k:'Resultaat-, prestatie- en procesdoelen',h:`
+<p class="lead">Er zijn drie soorten doelen. Ze hebben allemaal een plek, maar wij coachen vooral op de laatste.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Soort doel</th><th>Wat is het</th><th>Voorbeeld</th><th>Zelf in de hand?</th></tr></thead><tbody>
+<tr><td><b>Resultaat</b></td><td>Een uitslag ten opzichte van anderen</td><td>Bij de eerste tien eindigen</td><td>Nee, hangt ook af van wie er meedoet</td></tr>
+<tr><td><b>Prestatie</b></td><td>Een meetbare verbetering ten opzichte van jezelf</td><td>Sneller op de clubtijdrit dan vorige keer</td><td>Grotendeels</td></tr>
+<tr><td><b>Proces</b></td><td>Wat je doet tijdens het rijden</td><td>In elke bocht vooruit kijken; op tijd terugschakelen vóór de heuvel</td><td>Ja, helemaal</td></tr>
+</tbody></table></div>
+<h3>Waarom procesdoelen?</h3>
+<p>Een kind kan een goede wedstrijd rijden en toch twintigste worden, of slecht rijden en winnen omdat de rest er niet was. Een procesdoel kan het kind altijd halen, en daar wordt het beter van. Wie zijn proces goed doet, gaat vanzelf beter presteren. De resultaten volgen later.</p>
+<h3>Zo coachen wij</h3>
+<ul>
+<li>We geven per training of wedstrijd <b>één of twee aandachtspunten</b> mee, niet tien.</li>
+<li>We prijzen <b>inzet en keuzes</b>, niet alleen de uitslag.</li>
+<li>Na afloop stellen we vragen in plaats van het antwoord te geven: Wat ging goed? Wat was lastig? Wat probeer je volgende keer?</li>
+<li>Fouten maken mag. Wie nooit valt in een bocht, gaat er ook nooit hard genoeg doorheen om te leren.</li>
+</ul>
+<div class="box"><p><b>Tip voor thuis:</b> vraag na een wedstrijd niet als eerste "hoeveelste werd je?", maar "hoe ging het met je aandachtspunt?"</p></div>`},
+
+{id:'groei',r:'ontwikkeling',t:'Groeien en sporten',k:'Waarom alleen benen trainen niet gezond is',h:`
+<p class="lead">Kinderen zijn geen kleine volwassenen. Hun lichaam is volop in ontwikkeling, en dat vraagt om een brede, gevarieerde manier van trainen.</p>
+<h3>Breed bewegen</h3>
+<p>Fietsen is een eenzijdige beweging: veel benen, weinig de rest. Wie op jonge leeftijd alleen maar fietst, ontwikkelt sterke benen maar een zwakke romp, stijve heupen en weinig coördinatie in de armen. Dat geeft later blessures en beperkt de groei als renner.</p>
+<p>Daarom doen wij bij de jeugd ook spelletjes, behendigheidsoefeningen, core-stability en zaaltraining. En daarom moedigen wij andere sporten aan: zwemmen, voetbal, hardlopen, turnen, alles wat anders beweegt dan fietsen is goed.</p>
+<h3>De groeispurt</h3>
+<p>Rond de puberteit groeien kinderen snel. Bij meisjes begint dat gemiddeld eerder dan bij jongens. Tijdens een groeispurt:</p>
+<ul>
+<li>is de coördinatie tijdelijk minder: een kind lijkt "onhandiger" op de fiets;</li>
+<li>zijn spieren en pezen relatief kort en stijf;</li>
+<li>kunnen klachten ontstaan aan de groeischijven, bijvoorbeeld onder de knieschijf of aan de hiel;</li>
+<li>moet de fiets vaker worden aangepast (zadelhoogte, framemaat).</li>
+</ul>
+<div class="box"><p><b>Meld het ons</b> als je kind pijn heeft aan knieën, hielen of rug, of als het snel groeit. Dan passen we de belasting aan. Houdt de pijn aan, ga dan langs de huisarts of een sportfysiotherapeut.</p></div>
+<h3>Waarom een maximaal verzet?</h3>
+<p>Ook de KNWU houdt rekening met groei: jeugdrenners mogen niet zwaarder trappen dan een vast maximum per categorie. Zo leren ze souplesse (snel trappen) in plaats van kracht zetten op een zwaar verzet. Lees meer bij <a href="#verzet">Verzetten per categorie</a>.</p>`},
+
+{id:'core',r:'ontwikkeling',t:'Core-stability',k:'Een sterke romp: waarom, en oefeningen voor thuis',h:`
+<p class="lead">De core is het midden van je lichaam: buik, rug, heupen en bil. Op de fiets is dat je fundament.</p>
+<h3>Waarom het belangrijk is</h3>
+<ul>
+<li><b>Meer kracht op de pedalen.</b> Zonder stevige romp lekt kracht weg in wiebelen en schommelen.</li>
+<li><b>Betere fietsbeheersing.</b> Sturen, balanceren en uit het zadel sprinten beginnen in de romp.</li>
+<li><b>Minder blessures.</b> Een sterke rug en heupen vangen de klappen van veldrijden en lange ritten op.</li>
+<li><b>Langer comfortabel zitten.</b> Minder last van rug en nek.</li>
+</ul>
+<h3>Zes oefeningen voor thuis</h3>
+<p>Twee of drie keer per week, tien minuten. Kwaliteit gaat voor duur: stop als de houding inzakt.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Oefening</th><th>Hoe</th><th class="n">Start met</th></tr></thead><tbody>
+<tr><td><b>Plank</b></td><td>Op onderarmen en tenen, lichaam in één rechte lijn, buik aangespannen.</td><td class="n">3 × 20 sec</td></tr>
+<tr><td><b>Zijplank</b></td><td>Op één onderarm en de zijkant van je voet, heupen omhoog.</td><td class="n">2 × 15 sec per kant</td></tr>
+<tr><td><b>Bird-dog</b></td><td>Op handen en knieën, tegelijk rechterarm en linkerbeen strekken. Rug blijft stil.</td><td class="n">2 × 8 per kant</td></tr>
+<tr><td><b>Dead bug</b></td><td>Op je rug, armen omhoog, knieën gebogen boven de heupen. Om en om arm en tegenoverliggend been langzaam strekken. Onderrug blijft op de grond.</td><td class="n">2 × 8 per kant</td></tr>
+<tr><td><b>Bruggetje</b></td><td>Op je rug, voeten plat, heupen omhoog tot een rechte lijn van knie tot schouder.</td><td class="n">2 × 12</td></tr>
+<tr><td><b>Superman</b></td><td>Op je buik, tegelijk armen en benen een klein stukje optillen, even vasthouden.</td><td class="n">2 × 10</td></tr>
+</tbody></table></div>
+<p class="src">Gaat het makkelijk? Maak de oefening langer of voeg een herhaling toe. Pijn is een stopteken.</p>`},
+
+{id:'gezond',r:'ontwikkeling',t:'Gezond sporten',k:'Slaap, eten, drinken en rust',h:`
+<p class="lead">Je wordt niet beter tijdens de training, maar in de rust erna. Slapen, eten en herstellen horen dus bij het trainen.</p>
+<h3>Slaap</h3>
+<p>Kinderen van basisschoolleeftijd hebben meestal 9 tot 11 uur slaap nodig, tieners ongeveer 8 tot 10 uur. Na een avondtraining is dat soms lastig: plan het eten en douchen zo dat het bedtijdritueel niet te laat wordt.</p>
+<h3>Eten</h3>
+<ul>
+<li>Gewoon gevarieerd en gezond eten is genoeg. Kinderen hebben geen sportsupplementen of energiedrankjes nodig.</li>
+<li>Eet één tot twee uur vóór de training een maaltijd of flinke snack, zodat je niet met een lege maag op de fiets stapt.</li>
+<li>Eet na de training of wedstrijd binnen een uur iets, bijvoorbeeld brood, yoghurt of fruit.</li>
+<li>Bij lange wedstrijddagen: een banaan, krentenbol of ontbijtkoek mee.</li>
+</ul>
+<h3>Drinken</h3>
+<p>Neem altijd een gevulde bidon mee, gewoon water is prima. Drink regelmatig kleine slokjes, ook als het koud is. Bij warm weer meer, zie <a href="#hitte">Hitte</a>.</p>
+<h3>Rust en belasting</h3>
+<ul>
+<li>Zorg voor minstens één of twee dagen per week zonder zware sport.</li>
+<li>Sport je kind ook bij een andere club? Fijn, maar let op de totale belasting, en vertel het de trainer.</li>
+<li>Moe, prikkelbaar, slecht slapen, geen zin meer: tekenen dat het even te veel is.</li>
+</ul>`},
+
+/* ---------------- MATERIAAL ---------------- */
+{id:'fiets',r:'materiaal',t:'De fiets: de basis',k:'Racefiets, crossfiets, maat, bandenspanning en de check vóór elke training',h:`
+<p class="lead">Een goede fiets hoeft niet duur te zijn, maar moet wel passen, veilig zijn en het juiste verzet hebben.</p>
+<h3>Twee soorten fietsen</h3>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>Racefiets</th><th>Crossfiets</th></tr></thead><tbody>
+<tr><td>Seizoen</td><td>Wegseizoen (voorjaar en zomer)</td><td>Veldritseizoen (najaar en winter)</td></tr>
+<tr><td>Banden</td><td>Smal en glad</td><td>Breder, met noppen voor grip</td></tr>
+<tr><td>Ruimte</td><td>Weinig ruimte rond de wielen</td><td>Veel ruimte, zodat modder niet vastloopt</td></tr>
+<tr><td>Kun je ermee beginnen?</td><td>Ja</td><td>Ja, en voor jonge kinderen vaak de handigste eerste fiets</td></tr>
+</tbody></table></div>
+<p><b>Eén fiets voor beide?</b> Tegenwoordig zijn er ook fietsen die zowel op de weg als in het veld goed werken. Vaak is dat een cross- of gravelfiets met twee sets banden: gladde voor de weg, noppen voor het veld. Dat scheelt een tweede fiets. Let wel op het verzet: dat moet voor beide disciplines kloppen.</p>
+<p>Jonge kinderen rijden vaak op 24 of 26 inch wielen, oudere op 28 inch (700c). De wielmaat bepaalt mee welk verzet je fiets heeft.</p>
+<h3>De juiste maat</h3>
+<ul>
+<li>Een kind moet stevig bij de remgrepen kunnen, ook in de onderbeugel.</li>
+<li>Zadelhoogte: met de hak op het pedaal in de onderste stand is het been net gestrekt.</li>
+<li>Koop niet "om in te groeien". Een te grote fiets is lastig sturen en onveilig.</li>
+</ul>
+<p>Twijfel je? Vraag een trainer om even mee te kijken.</p>
+<h3>De check vóór elke training</h3>
+<ol>
+<li><b>Banden:</b> op spanning (zie hieronder)? Geen scheuren of glas?</li>
+<li><b>Remmen:</b> knijp beide remmen in en duw de fiets naar voren. Hij moet stoppen.</li>
+<li><b>Wielen:</b> snelspanner of steekas goed vast.</li>
+<li><b>Ketting:</b> schoon en gesmeerd, schakelt soepel.</li>
+<li><b>Stuur en zadel:</b> zitten vast, draaien niet.</li>
+<li><b>Helm:</b> mee en goed afgesteld. Zonder helm geen training.</li>
+</ol>
+<h3>Bandenspanning</h3>
+<p>De juiste bandenspanning maakt veel verschil: te hard geeft weinig grip en een hobbelige rit, te zacht geeft lekke banden en een fiets die zwaar loopt. Kinderen zijn licht en hebben dus minder druk nodig dan volwassenen.</p>
+<div class="tbl"><table><thead><tr><th>Gewicht renner</th><th class="n">Weg (23 tot 25 mm)</th><th class="n">Veld (met binnenband)</th></tr></thead><tbody>
+<tr><td>tot 35 kg</td><td class="n">5 tot 6 bar</td><td class="n">1,6 tot 2,0 bar</td></tr>
+<tr><td>35 tot 50 kg</td><td class="n">5,5 tot 6,5 bar</td><td class="n">1,8 tot 2,2 bar</td></tr>
+<tr><td>boven 50 kg</td><td class="n">6 tot 7 bar</td><td class="n">2,0 tot 2,5 bar</td></tr>
+</tbody></table></div>
+<p class="src">Richtwaarden, ongeveer. 1 bar is ongeveer 14,5 psi.</p>
+<ul>
+<li><b>Blijf binnen de grenzen</b> die op de zijkant van de band staan (minimum en maximum).</li>
+<li><b>Bredere band, lagere druk.</b> Op een weg-band van 28 mm kan het ongeveer 0,5 bar lager.</li>
+<li><b>Veld: de ondergrond telt.</b> Modder en zand: wat lager voor meer grip. Harde, droge paden of veel boomwortels: wat hoger.</li>
+<li><b>Te zacht met binnenband</b> geeft snel een "snakebite": twee gaatjes naast elkaar doordat de band tegen de velg slaat. Tubeless banden kunnen ongeveer 0,2 tot 0,3 bar lager.</li>
+<li><b>Gebruik een pomp met drukmeter</b> en check de druk vóór elke training. Banden verliezen langzaam lucht, ook als ze niet lek zijn.</li>
+<li>Achter mag iets harder dan voor, omdat daar meer gewicht op rust.</li>
+</ul>
+<h3>Betaalbaar houden</h3>
+<ul>
+<li>Kijk naar tweedehands. Jeugdfietsen gaan vaak mee over meerdere kinderen.</li>
+<li>Vraag binnen de club: fietsen en kleding worden regelmatig doorgegeven.</li>
+<li>De club heeft leenfietsen, maar die zijn bedoeld voor de proeflessen. In overleg kan een leenfiets soms tijdelijk worden gebruikt; in principe heeft iedereen een eigen fiets.</li>
+</ul>`},
+
+{id:'verzet',r:'materiaal',t:'Verzetten per leeftijdscategorie',k:'Het maximale verzet en een rekenhulp',h:`
+<p class="lead">Het verzet is de afstand die je fiets aflegt als je de pedalen één keer helemaal rond trapt. Voor jeugdrenners stelt de KNWU een maximum per categorie, om knieën en pezen te beschermen.</p>
+<h3>Rekenhulp</h3>
+<div class="tool" id="vtool"></div>
+<p class="src">Dit is een schatting. De officiële controle gebeurt bij de wedstrijd door de fiets uit te rollen.</p>
+<h3>Maximale verzetten 2026</h3>
+<div class="tbl"><table><thead><tr><th>Jongens</th><th>Meisjes</th><th class="n">Weg</th><th class="n">Veld</th></tr></thead><tbody id="vtab"></tbody></table></div>
+<p class="src">Waarden volgens de KNWU-indeling die in 2026 is ingegaan. Controleer altijd de actuele regels op knwu.nl. Voor nieuwelingen en baanwielrennen gelden aparte waarden.</p>
+<h3>Hoe werkt dat?</h3>
+<ul>
+<li><b>Je categorie</b> hangt af van het jaar waarin je een bepaalde leeftijd bereikt. MU9 is bijvoorbeeld voor jongens in het jaar dat ze 8 worden. Meisjes rijden een jaar langer in een categorie.</li>
+<li><b>Het verzet</b> = tanden voorblad ÷ tanden achtertandwiel × omtrek van het wiel. Een groot voorblad en een klein achtertandwiel geven een zwaar verzet.</li>
+<li><b>Te zwaar?</b> Dan blokkeer je de kleinste tandwielen achteraan met de afstelschroef van de derailleur, of je monteert een kleiner voorblad of een cassette met grotere kleine tandwielen.</li>
+<li><b>Uitrollen:</b> bij de wedstrijd zet de jury de fiets in het zwaarste verzet en duwt hem achteruit één pedaalomwenteling over een meetlat. Komt hij te ver, dan mag je kind niet starten.</li>
+</ul>
+<div class="box warn"><p><strong>Let op bij de jaarwisseling.</strong> Gaat je kind naar een nieuwe categorie, of past de fiets niet meer? Controleer het verzet vóór de eerste wedstrijd. De trainers helpen graag.</p></div>`},
+
+{id:'kleding',r:'materiaal',t:'De juiste kleding',k:'Kledingwijzer voor training en wedstrijd',h:`
+<p class="lead">De vuistregel: kleed je alsof het vijf graden warmer is dan het is, want na tien minuten fietsen heb je het warm. Maar handen, voeten en oren koelen snel af. Daar moet je juist extra op letten.</p>
+<h3>Kledingwijzer</h3>
+<div class="tool" id="ktool"></div>
+<h3>Altijd</h3>
+<ul>
+<li>Helm, goed afgesteld: twee vingers tussen kinband en kin.</li>
+<li>Sportbril: tegen wind, insecten en bij het veldrijden tegen modder.</li>
+<li>Gevulde bidon.</li>
+<li>Bij het veldrijden: een tas met een complete set droge kleding, een handdoek en een plastic zak voor de modderspullen. Na de training of wedstrijd meteen omkleden, anders koel je snel af.</li>
+</ul>
+<h3>Laagjes</h3>
+<p>Meerdere dunne laagjes zijn beter dan één dikke jas. Onderop een ondershirt dat zweet afvoert (geen katoen), daarboven een shirt of jack. Arm- en beenstukken zijn handig: je kunt ze uittrekken als het warmer wordt.</p>
+<h3>Wedstrijdkleding</h3>
+<p>${P('clubkleding: wat is verplicht, waar bestel je het, pasmomenten')}</p>`},
+
+{id:'woorden',r:'materiaal',t:'Wielertaal',k:'Een woordenlijst voor nieuwe ouders',h:`
+<p class="lead">Wielrennen heeft een eigen taal. Hier de woorden die je het vaakst hoort.</p>
+<dl class="glos" id="glos"></dl>`},
+
+/* ---------------- WEER EN GEZONDHEID ---------------- */
+{id:'ziek',r:'weer',t:'Ziek: wel of niet sporten?',k:'Koorts, corona en de nek-regel',h:`
+<p class="lead">Sporten met koorts is gevaarlijk: het kan in zeldzame gevallen leiden tot een ontsteking van de hartspier. Bij twijfel: thuisblijven.</p>
+<h3>Beslishulp</h3>
+<div class="tool" id="ztool" style="grid-template-columns:minmax(0,1fr)"></div>
+<h3>De nek-regel</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Klachten</th><th>Voorbeelden</th><th>Advies</th></tr></thead><tbody>
+<tr><td><b>Alleen boven de nek</b></td><td>Snotneus, verstopte neus, lichte keelpijn</td><td>Rustig meetrainen kan. Meld het de trainer. Stop als het slechter wordt.</td></tr>
+<tr><td><b>Onder de nek</b></td><td>Hoesten vanuit de borst, spierpijn, benauwd, buikpijn, diarree, braken</td><td>Niet sporten. Eerst uitzieken.</td></tr>
+<tr><td><b>Koorts</b></td><td>38 °C of hoger, of zich koortsig voelen</td><td>Niet sporten. Pas weer beginnen als je minstens 24 uur koortsvrij bent zonder koortsremmers.</td></tr>
+</tbody></table></div>
+<h3>Corona en andere besmettelijke ziektes</h3>
+<p>Bij corona of een andere besmettelijke ziekte blijft je kind thuis zolang het ziek is. Volg daarbij het actuele advies van het RIVM of de huisarts. Zo beschermen we ook de andere kinderen en de trainers.</p>
+<h3>Weer opbouwen</h3>
+<p>Na een paar dagen ziek zijn is de conditie even minder. Begin rustig: eerst een training op een lager tempo, dan pas weer volle bak. Vertel de trainer dat je kind ziek is geweest, dan houden we er rekening mee.</p>
+<div class="box warn"><p><strong>Direct stoppen</strong> bij pijn op de borst, hartkloppingen, flauwvallen of ongewone benauwdheid tijdens het sporten. Neem contact op met de huisarts, en bel 112 als het ernstig is.</p></div>`},
+
+{id:'hitte',r:'weer',t:'Trainen en presteren in de hitte',k:'Drinken, afkoelen en signalen van oververhitting',h:`
+<p class="lead">Kinderen raken sneller oververhit dan volwassenen. Ze voelen dorst later en hebben minder door wanneer ze moeten stoppen.</p>
+<h3>Vóór de training of wedstrijd</h3>
+<ul>
+<li>De hele dag goed drinken, niet alleen vlak voor de start.</li>
+<li>Insmeren met zonnebrand, ook in de nek en op de oren.</li>
+<li>Lichte, luchtige kleding; geen zwart ondershirt.</li>
+</ul>
+<h3>Tijdens</h3>
+<ul>
+<li>Twee bidons mee, elke tien à vijftien minuten een paar slokken.</li>
+<li>Bij lange inspanning in de hitte: in een van de bidons een sportdrank of water met een snufje zout en wat ranja.</li>
+<li>Schaduw opzoeken in de pauzes. Water over hoofd en nek helpt bij het afkoelen.</li>
+</ul>
+<h3>Wat wij doen</h3>
+<p>Bij hoge temperaturen passen we de training aan: korter, minder intensief, meer drinkpauzes en waar mogelijk in de schaduw. Boven ${P('temperatuur')} gaat de training niet door of wordt hij verplaatst. Dat laten we weten via ${APP}.</p>
+<div class="box warn"><p><strong>Signalen van oververhitting:</strong> hoofdpijn, duizeligheid, misselijkheid, erg rood of juist bleek, stoppen met zweten, verwardheid.</p><p>Direct stoppen, in de schaduw, koelen met water en laten drinken als het kind helder is. <b>Bel 112</b> bij verwardheid, bewusteloosheid of als het niet snel beter gaat.</p></div>`},
+
+{id:'kou',r:'weer',t:'Trainen en presteren in de kou',k:'Warm blijven, en wanneer niet fietsen',h:`
+<p class="lead">Het veldritseizoen valt in de herfst en winter. Kou is dus normaal, maar wel iets om goed op voor te bereiden.</p>
+<h3>Warm blijven</h3>
+<ul>
+<li>Laagjes: een ondershirt dat zweet afvoert, een warm shirt, een winddicht jack. Zie de <a href="#kleding">kledingwijzer</a>.</li>
+<li>Handen, voeten en oren zijn het kwetsbaarst: winterhandschoenen, warme sokken en een muts of buff onder de helm.</li>
+<li>Een langere warming-up: koude spieren raken eerder geblesseerd.</li>
+<li>Ook in de kou drinken. Een thermosfles met warme thee is fijn voor na afloop.</li>
+</ul>
+<h3>Na afloop</h3>
+<p>Het grootste risico komt ná de inspanning: bezweet en nat koel je snel af. Laat je kind direct droge kleding aantrekken, vóór het naar het clubhuis gaat of in de auto stapt.</p>
+<h3>Wanneer fietsen we niet</h3>
+<p>Bij ijzel, sneeuw of gladheid trainen we niet op de weg. Bij strenge vorst of harde wind passen we de training aan of gaan we de zaal in. ${P('afspraken club: grens temperatuur, wie besluit, hoe je het hoort')}</p>
+<div class="box warn"><p><strong>Signalen van onderkoeling:</strong> heftig rillen, blauwe lippen, onhandige bewegingen, sloom of verward. Direct naar binnen, natte kleding uit, droog en warm aankleden, iets warms en zoets te drinken. Bel 112 bij verwardheid of sufheid.</p></div>`},
+
+{id:'vallen',r:'weer',t:'Vallen en hersenschudding',k:'Wat te doen na een val, en bij twijfel: stoppen',h:`
+<p class="lead">Vallen hoort bij fietsen, zeker bij veldrijden. Meestal blijft het bij een schaafwond. Maar een klap op het hoofd moet je altijd serieus nemen.</p>
+<h3>Na elke val</h3>
+<ol>
+<li>Laat het kind even liggen of zitten en vraag hoe het gaat.</li>
+<li>Kijk naar pols, sleutelbeen, schouder en hoofd.</li>
+<li>Schaafwonden schoonspoelen met water. De EHBO-doos staat ${P('plek EHBO-doos')}.</li>
+<li>Check de fiets: stuur recht? Remmen werken? Wiel draait vrij?</li>
+</ol>
+<h3>Hersenschudding herkennen</h3>
+<p>Na een klap op het hoofd, de nek of een harde val op het lichaam kan een kind een hersenschudding hebben, ook zonder bewusteloosheid. Let op:</p>
+<ul>
+<li>hoofdpijn, duizeligheid, misselijkheid of braken;</li>
+<li>wazig zien, gevoelig voor licht of geluid;</li>
+<li>verward, suf, niet weten waar het is of wat er gebeurde;</li>
+<li>anders gedrag: stil, huilerig, prikkelbaar.</li>
+</ul>
+<div class="box warn"><p><strong>Bij twijfel: stoppen.</strong> Een kind met mogelijke hersenschudding fietst die dag niet meer verder, ook niet als het zich na een paar minuten beter voelt. Laat het niet alleen en neem contact op met de huisarts.</p><p><b>Bel 112</b> bij bewusteloosheid, herhaald braken, toenemende hoofdpijn, nekpijn, krachtverlies of tintelingen, of als het kind steeds verwarder of suffer wordt.</p></div>
+<h3>Weer terugkomen</h3>
+<p>Herstel van een hersenschudding gaat stap voor stap: eerst rust, dan dagelijkse dingen en school, dan pas weer licht sporten en als laatste wedstrijden. Volg het advies van de huisarts en overleg met de trainer voordat je kind weer meedoet.</p>
+<h3>De helm</h3>
+<p>Een helm die een harde klap heeft gehad, moet je vervangen, ook als je niets ziet. Het schuim binnenin is dan ingedrukt en beschermt minder.</p>`},
+
+/* ---------------- WEDSTRIJDEN ---------------- */
+{id:'wedstrijd',r:'wedstrijd',t:'Je eerste wedstrijd, stap voor stap',k:'Van inschrijven tot prijsuitreiking',h:`
+<p class="lead">Een eerste wedstrijd is spannend, voor kind én ouder. Met deze stappen weet je wat er gebeurt.</p>
+<h3>Welke wedstrijden?</h3>
+<ul>
+<li><b>Veld:</b> veldritten in de regio, zoals de WBVC-crossen in West-Brabant, en onze eigen cross in Oosterhout.</li>
+<li><b>Weg:</b> jeugdronden (criteriums op een afgesloten rondje), tijdritten, ploegentijdritten, omniums en de clubkampioenschappen.</li>
+</ul>
+<p>Alle wedstrijden waar de club naartoe gaat, staan in de <a href="${KALENDER}" target="_blank" rel="noopener">clubkalender</a>. Twijfel je welke wedstrijd past? Vraag het de trainer.</p>
+<h3>Stap voor stap</h3>
+<ol class="steps">
+<li><b>Inschrijven.</b> Meestal vooraf online, soms op de dag zelf. Voor KNWU-wedstrijden is een licentie nodig. ${P('hoe inschrijven werkt, welk systeem')}</li>
+<li><b>Fiets en tas klaarmaken.</b> De avond ervoor: fiets gecheckt, verzet in orde, tas ingepakt (zie lijst hieronder).</li>
+<li><b>Ruim op tijd aankomen.</b> Minstens een uur voor de start. Parkeren en de inschrijving vinden kost tijd.</li>
+<li><b>Rugnummer ophalen</b> bij de inschrijving. Laat het op de juiste plek vastspelden (vraag bij twijfel).</li>
+<li><b>Verzetcontrole.</b> Bij veel jeugdwedstrijden wordt de fiets uitgerold vóór de start.</li>
+<li><b>Parcours verkennen en inrijden.</b> Vooral bij het veldrijden: waar zijn de lastige stukken, waar moet je afstappen?</li>
+<li><b>Start.</b> Op tijd in het startvak. Daarna is het aan het kind.</li>
+<li><b>Na de finish.</b> Uitrijden, droge kleding aan, eten en drinken.</li>
+<li><b>Uitslag en prijsuitreiking.</b> Bij de jeugd krijgen vaak alle kinderen iets.</li>
+</ol>
+<h3>Paklijst</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Fiets en materiaal</th><th>Kleding</th><th>Overig</th></tr></thead><tbody>
+<tr><td>Fiets met juist verzet</td><td>Clubkleding</td><td>Licentie</td></tr>
+<tr><td>Helm</td><td>Droge set om na afloop aan te trekken</td><td>Bidons</td></tr>
+<tr><td>Pomp</td><td>Jas en muts voor tussendoor</td><td>Eten voor na afloop</td></tr>
+<tr><td>Reservebinnenband of plakset</td><td>Handdoek</td><td>Veiligheidsspelden</td></tr>
+<tr><td>Bij veld: borstel en emmer water</td><td>Bij veld: plastic zak voor de modder</td><td>Klapstoel en thermosfles</td></tr>
+</tbody></table></div>`},
+
+{id:'langsdelijn',r:'wedstrijd',t:'Ouders langs de lijn',k:'Aanmoedigen zonder te coachen, en na een slechte dag',h:`
+<p class="lead">Voor een kind maakt het veel uit wie er langs de kant staat en wat die roept. Hier een paar afspraken die wij hanteren.</p>
+<h3>Tijdens de wedstrijd</h3>
+<ul>
+<li><b>Moedig aan, coach niet.</b> "Goed zo!", "Kom op!" werkt. Aanwijzingen roepen ("schakel!", "ga erop!") geeft verwarring, zeker als de trainer iets anders heeft meegegeven.</li>
+<li>Moedig ook andere kinderen aan, ook van andere clubs.</li>
+<li>Blijf op het parcours achter het lint en loop niet het parcours op.</li>
+<li>Respecteer jury en organisatie, ook als je het niet eens bent met een beslissing.</li>
+</ul>
+<h3>Na de wedstrijd</h3>
+<ul>
+<li>Geef je kind eerst even de tijd. Eten, drinken, omkleden.</li>
+<li>Begin met iets positiefs, of met een vraag: "Hoe vond je het?"</li>
+<li>Vraag naar het aandachtspunt, niet naar de uitslag (zie <a href="#doelen">Doelen stellen</a>).</li>
+<li>Vergelijk niet met andere kinderen. Elk kind groeit in zijn eigen tempo.</li>
+</ul>
+<h3>Zenuwen en teleurstelling</h3>
+<p>Zenuwen voor de start zijn normaal, en zelfs nuttig. Help je kind door rustig te blijven en het bekende ritme te volgen: inrijden, drinken, naar de start. Na een tegenvaller: laat de emotie er zijn. De volgende training is er weer een nieuwe kans.</p>
+<div class="box"><p><b>Belangrijkste regel:</b> je kind moet het leuk blijven vinden. Als wielrennen vooral spanning en teleurstelling oplevert, praat er dan met de trainer over.</p></div>`},
+
+/* ---------------- VEILIGHEID ---------------- */
+{id:'noodplan',r:'veilig',t:'Noodplan De Warande',k:'Wat te doen bij een ernstig ongeval op onze locatie',h:`
+<div class="call"><span class="big">112</span><span><b style="font-size:20px">Levensbedreigend? Bel direct 112.</b><br>Ambulance, brandweer, politie.</span></div>
+<h3>Wat je zegt tegen 112</h3>
+<div class="box"><p>"Ik bel vanaf sportpark De Warande in Oosterhout. Adres voor de ambulance: <b>${ADRES}</b>. Het gaat om een kind van [leeftijd] dat [wat is er gebeurd]. Het kind is wel/niet aanspreekbaar en ademt wel/niet normaal."</p><p>Blijf aan de lijn en volg de instructies van de meldkamer.</p></div>
+<h3>Stappen</h3>
+<ol class="steps">
+<li><b>Zorg voor veiligheid.</b> Leg de training stil. Zorg dat er geen renners meer over de plek van het ongeval rijden.</li>
+<li><b>Bel 112.</b> Eén persoon belt, met de telefoon op de luidspreker.</li>
+<li><b>Haal de AED</b> bij een kind dat niet aanspreekbaar is en niet normaal ademt. De AED hangt ${P('precieze plek, bijv. buitengevel clubhuis bij de ingang')}. ${P('Kast op slot? Hoe krijg je hem open')}.</li>
+<li><b>Start reanimatie</b> als je dat kunt, tot de AED er is. De meldkamer helpt je door de telefoon.</li>
+<li><b>Open het hek voor de ambulance.</b> ${P('welk hek, hoe gaat het open, wie heeft de sleutel')}.</li>
+<li><b>Vang de ambulance op.</b> Stuur iemand naar de ingang aan de Bredaseweg ${P('klopt dit? welke ingang')} om de ambulance de weg te wijzen.</li>
+<li><b>Vang de andere kinderen op.</b> Een tweede trainer of ouder neemt de groep mee naar ${P('verzamelplek, bijv. het clubhuis')}.</li>
+<li><b>Informeer de ouders</b> van het kind. ${P('wie belt, waar staan de noodnummers van de kinderen')}</li>
+</ol>
+<h3>Locatiegegevens</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Wat</th><th>Waar</th></tr></thead><tbody>
+<tr><td>Adres voor ambulance</td><td><a href="${MAPS}" target="_blank" rel="noopener">${ADRES}</a></td></tr>
+<tr><td>AED</td><td>${P('plek')}</td></tr>
+<tr><td>Hek / slagboom</td><td>${P('welk hek en hoe het opengaat')}</td></tr>
+<tr><td>EHBO-doos</td><td>${P('plek')}</td></tr>
+<tr><td>Koelelementen / ijs</td><td>${P('plek')}</td></tr>
+<tr><td>Verzamelplek groep</td><td>${P('plek')}</td></tr>
+<tr><td>Huisartsenpost</td><td>${P('naam en telefoonnummer')}</td></tr>
+<tr><td>Dichtstbijzijnde SEH</td><td>${P('ziekenhuis en adres')}</td></tr>
+</tbody></table></div>
+<div class="box"><p><b>Bewust niet op deze site:</b> codes van het hek, de AED-kast of het clubhuis, en telefoonnummers van ouders. Deze pagina is voor iedereen te lezen. Die gegevens staan bij ${P('bijv. de trainers-app of het EHBO-kaartje in de trainerstas')}.</p></div>
+<h3>Leer reanimeren</h3>
+<p>Hoe meer ouders kunnen reanimeren en een AED kunnen gebruiken, hoe veiliger. Overweeg een reanimatiecursus, en meld je aan als burgerhulpverlener bij HartslagNu.</p>`},
+
+{id:'veilig',r:'veilig',t:'Sociale veiligheid',k:'Gedragscode, vertrouwenscontactpersoon, foto\'s',h:`
+<p class="lead">Kinderen moeten zich veilig voelen bij de club: op de fiets, in het clubhuis en in de groep.</p>
+<h3>Onze afspraken</h3>
+<ul>
+<li>We gaan respectvol met elkaar om. Pesten, uitschelden en uitsluiten accepteren we niet.</li>
+<li>Trainers hebben een Verklaring Omtrent het Gedrag (VOG). ${P('klopt dit / hoe geregeld')}</li>
+<li>${P('link of samenvatting van de gedragscode van de club')}</li>
+</ul>
+<h3>Vertrouwenscontactpersoon</h3>
+<p>Heeft je kind iets meegemaakt dat niet goed voelt, of maak je je zorgen? Je kunt altijd in vertrouwen terecht bij de vertrouwenscontactpersoon van de club: ${P('naam en hoe bereikbaar')}.</p>
+<p>Je kunt ook terecht bij het Centrum Veilige Sport Nederland, als je liever buiten de club met iemand praat.</p>
+<h3>Foto's en privacy</h3>
+<ul>
+<li>${P('beleid: mogen foto\'s van kinderen op social media / website, en hoe geef je toestemming of bezwaar')}</li>
+<li>Resultaten van individuele kinderen delen we niet met alle ouders.</li>
+<li>Maak je zelf foto's bij trainingen? Deel geen foto's van andere kinderen zonder toestemming van hun ouders.</li>
+</ul>`},
+
+{id:'verkeer',r:'veilig',t:'Groepsrijden en verkeer',k:'Handsignalen en afspraken op de openbare weg',h:`
+<p class="lead">Meestal trainen we op De Warande, zonder verkeer. Soms trainen we op de openbare weg. Dan gelden de verkeersregels en een paar extra afspraken.</p>
+<h3>Afspraken</h3>
+<ul>
+<li>Helm op, altijd.</li>
+<li>We rijden in een rustige groep, maximaal twee naast elkaar, en achter elkaar als het verkeer dat vraagt.</li>
+<li>De trainer bepaalt het tempo en de route. Niemand rijdt weg of haakt af zonder het te melden.</li>
+<li>Bij een stop: aan de kant, uit de weg.</li>
+<li>Bij donker of schemer: voor- en achterlicht.</li>
+</ul>
+<h3>Handsignalen en roepen</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Signaal</th><th>Betekenis</th></tr></thead><tbody>
+<tr><td>Wijzen naar de grond</td><td>Gat, steen of glas op de weg</td></tr>
+<tr><td>Hand op de rug, naar links of rechts zwaaien</td><td>Obstakel (geparkeerde auto, voetganger): ga opzij</td></tr>
+<tr><td>Hand omhoog</td><td>We gaan stoppen of remmen</td></tr>
+<tr><td>Arm opzij</td><td>Afslaan</td></tr>
+<tr><td>"Auto achter" / "auto voor"</td><td>Er komt een auto aan: achter elkaar rijden</td></tr>
+</tbody></table></div>
+<h3>Trainingen buiten De Warande</h3>
+<p>Bij trainingen buiten De Warande zoeken we extra ouders om mee te rijden of te begeleiden. Dat staat aangegeven in de kalender.</p>`}
+];
+
+const VERZET=[
+ {m:'MU9',v:'VU9, VU10',w:5.50,c:5.61},
+ {m:'MU10',v:'VU11',w:5.50,c:5.61},
+ {m:'MU11',v:'VU12',w:5.90,c:5.94},
+ {m:'MU12',v:'VU13',w:5.90,c:5.94},
+ {m:'MU13',v:'VU14',w:6.30,c:6.31},
+ {m:'MU14',v:'VU15',w:6.30,c:6.31},
+ {m:'MU15',v:'',w:6.70,c:6.73}
+];
+const WIELEN=[
+ {t:'28 inch / 700×23c',o:2.096},{t:'28 inch / 700×25c',o:2.105},{t:'28 inch / 700×28c',o:2.136},{t:'28 inch / 700×33c (cross)',o:2.16},{t:'26 inch',o:2.03},{t:'24 inch',o:1.83}
+];
+const WOORDEN=[
+['Bidon','Drinkfles op de fiets.'],['Cadans','Hoe snel je trapt, in omwentelingen per minuut.'],['Criterium','Wedstrijd op een kort, afgesloten rondje dat vaak wordt gereden.'],['Demarrage','Een plotselinge versnelling om weg te rijden van de groep.'],['In het wiel zitten','Vlak achter een andere renner rijden, uit de wind. Scheelt veel kracht.'],['Kopwerk','Vooraan rijden en de wind vangen voor de anderen.'],['Kettingblad','Het tandwiel voor bij de pedalen.'],['Cassette','Het pakket tandwielen achter.'],['KNWU','Koninklijke Nederlandsche Wielren Unie, de wielerbond.'],['Licentie','Wedstrijdvergunning van de KNWU, nodig voor officiële wedstrijden.'],['Materiaalpost','Plek langs een veldritparcours waar je van fiets of wiel kunt wisselen.'],['Noppen','Profiel op crossbanden voor grip in gras en modder.'],['Omnium','Wedstrijd die bestaat uit meerdere onderdelen, bijvoorbeeld tijdrit en criterium, met een gezamenlijke uitslag.'],['Ploegentijdrit','Tijdrit met een team, waarbij om beurten kopwerk wordt gedaan.'],['Rugnummer','Startnummer dat je op je shirt speldt.'],['Tijdrit','Ieder rijdt alleen tegen de klok.'],['Uitrollen','Controle van het verzet bij de start: de fiets wordt één pedaalomwenteling achteruit over een meetlat geduwd.'],['Uitrijden','Na de inspanning rustig fietsen om af te koelen.'],['Veldrit / cross','Wedstrijd door gras, zand, bos en modder, met stukken waar je moet afstappen en lopen.'],['Verzet','De afstand die de fiets aflegt per volledige trapomwenteling.'],['Waaier','Schuine rij renners bij zijwind, zodat iedereen beschutting heeft.'],['WBVC','West-Brabantse Veldrit Competitie, de veldrit-wedstrijdreeks in onze regio.']
+];
+
+/* ===================== EINDE TEKSTEN ===================== */
+
+const byId=Object.fromEntries(M.map(m=>[m.id,m]));
+const app=document.getElementById('app');
+const q=document.getElementById('q');
+let read={};
+try{read=JSON.parse(localStorage.getItem('djr-gelezen')||'{}')}catch(e){read={}}
+const save=()=>{try{localStorage.setItem('djr-gelezen',JSON.stringify(read))}catch(e){}};
+const strip=h=>h.replace(/<[^>]+>/g,' ').replace(/\$\{[^}]*\}/g,'');
+
+function courseSVG(){
+ let trees='';let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<28;i++){const x=i*46+rnd()*20-10,h=70+rnd()*60,w=40+rnd()*24,y=150-rnd()*16;trees+=`<ellipse cx="${x}" cy="${y-h/2}" rx="${w/2}" ry="${h/2}" fill="var(--tree${1+(i%2)})"/><rect x="${x-3}" y="${y-8}" width="6" height="20" fill="var(--mud)" opacity=".7"/>`}
+ const d='M-40 250 C 160 200, 260 300, 420 240 S 640 170, 760 220 S 980 290, 1240 200';
+ return `<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+ <linearGradient id="fld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--field1)"/><stop offset="1" stop-color="var(--field2)"/></linearGradient></defs>
+ <rect width="1200" height="300" fill="url(#sky)"/>
+ <g opacity=".55" transform="translate(20,-26) scale(1,.9)">${trees}</g>
+ <g>${trees}</g>
+ <path d="M0 160 C 300 140, 700 175, 1200 150 L1200 300 L0 300Z" fill="url(#fld)"/>
+ <path d="${d}" fill="none" stroke="var(--mud)" stroke-width="34" stroke-linecap="round" opacity=".85"/>
+ <path d="${d}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="10" stroke-dasharray="2 14" stroke-linecap="round"/>
+ <path id="tapeA" d="${d}" transform="translate(0,-30)" fill="none" stroke="#fff" stroke-width="4"/>
+ <path d="${d}" transform="translate(0,-30)" fill="none" stroke="#cf2329" stroke-width="4" stroke-dasharray="16 16"/>
+ <path id="tapeB" d="${d}" transform="translate(0,30)" fill="none" stroke="#fff" stroke-width="4"/>
+ <path d="${d}" transform="translate(0,30)" fill="none" stroke="#cf2329" stroke-width="4" stroke-dasharray="16 16"/>
+ <g id="posts"></g>
+ <g transform="translate(660,0)">
+  <rect x="0" y="120" width="10" height="122" fill="#2a2a2a"/><rect x="190" y="150" width="10" height="122" fill="#2a2a2a"/>
+  <path d="M0 112 L200 142 L200 182 L0 152Z" fill="#cf2329"/><path d="M0 152 L200 182 L200 186 L0 156Z" fill="#000" opacity=".25"/>
+  <text x="100" y="156" text-anchor="middle" transform="rotate(8.5 100 150)" fill="#fff" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="28" letter-spacing="2">START</text>
+ </g>
+ </svg>`;
+}
+function addPosts(){
+ const g=document.getElementById('posts');if(!g)return;
+ let out='';
+ ['tapeA','tapeB'].forEach((id,k)=>{const p=document.getElementById(id);if(!p||!p.getTotalLength)return;const L=p.getTotalLength(),dy=k?30:-30;
+  for(let i=0;i<=22;i++){const pt=p.getPointAtLength(L*i/22);out+=`<rect x="${pt.x-2}" y="${pt.y+dy-16}" width="4" height="22" fill="#f4f4f4" stroke="#555" stroke-width=".6"/>`}});
+ g.innerHTML=out;
+}
+
+function home(){
+ const n=LEESROUTE.filter(i=>read[i]).length;
+ app.className='';
+ app.innerHTML=`<section class="hero band"><div class="wrap">
+ <div class="grid"><div><h1>Welkom bij de jeugd van De Jonge Renner</h1>
+ <p>Nieuw in de wielersport? Hier vind je alles wat je als ouder moet weten: hoe een training gaat, welke fiets en kleding je kind nodig heeft, wat te doen bij ziekte, kou of een val, en hoe wij naar ontwikkeling kijken.</p></div>
+ <div class="cta"><a class="btn red" href="#route">Wij zijn nieuw: begin hier${n?` (${n}/${LEESROUTE.length})`:''}</a><a class="btn" href="${KALENDER}" target="_blank" rel="noopener">Kalender</a></div></div>
+ <div class="course">${courseSVG()}</div></div></section>
+ <section class="band"><div class="wrap rubs">${RUBRIEKEN.map(r=>`<div class="rub"><h2><i></i>${r.t}</h2><p>${r.k}</p><ul>${M.filter(m=>m.r===r.id).map(m=>`<li><a href="#${m.id}"><b>${m.t}</b>${read[m.id]?'<span class="ok">gelezen</span>':''}</a></li>`).join('')}</ul></div>`).join('')}</div></section>`;
+ requestAnimationFrame(addPosts);
+}
+
+function route(){
+ const n=LEESROUTE.filter(i=>read[i]).length;
+ app.className='band';
+ app.innerHTML=`<article class="page"><div class="crumb"><a href="#">Start</a></div><h1>Wij zijn nieuw: begin hier</h1>
+ <p class="lead">Deze ${LEESROUTE.length} onderwerpen zijn het belangrijkst in de eerste weken. Je hoeft ze niet in één keer te lezen. Je browser onthoudt wat je al gelezen hebt.</p>
+ <div class="prog"><i style="width:${n/LEESROUTE.length*100}%"></i></div><p class="src">${n} van ${LEESROUTE.length} gelezen</p>
+ <ul class="route">${LEESROUTE.map(id=>{const m=byId[id];return `<li><span><a href="#${id}">${m.t}</a><br><span class="src">${m.k}</span></span>${read[id]?'<span class="ok">gelezen</span>':''}</li>`}).join('')}</ul>
+ ${n?'<button class="btn mark" id="reset">Opnieuw beginnen</button>':''}</article>`;
+ const r=document.getElementById('reset');if(r)r.onclick=()=>{read={};save();route()};
+}
+
+function page(m){
+ const ri=LEESROUTE.indexOf(m.id);
+ const rub=RUBRIEKEN.find(r=>r.id===m.r);
+ const sib=M.filter(x=>x.r===m.r);const si=sib.indexOf(m);
+ let prev,next;
+ if(ri>=0){prev=byId[LEESROUTE[ri-1]];next=byId[LEESROUTE[ri+1]]}else{prev=sib[si-1];next=sib[si+1]}
+ app.className='band';
+ app.innerHTML=`<article class="page"><div class="crumb"><a href="#">Start</a> / ${ri>=0?'<a href="#route">Leesroute</a> / ':''}${rub.t}</div><h1>${m.t}</h1>${m.h}
+ ${ri>=0?`<button class="btn mark ${read[m.id]?'done':''}" id="mk">${read[m.id]?'Gelezen':'Markeer als gelezen'}</button>`:''}
+ <nav class="pager">${prev?`<a href="#${prev.id}">← ${prev.t}</a>`:'<span></span>'}${next?`<a href="#${next.id}">${next.t} →</a>`:`<a href="#">Terug naar start</a>`}</nav></article>`;
+ const mk=document.getElementById('mk');
+ if(mk)mk.onclick=()=>{read[m.id]=!read[m.id];if(!read[m.id])delete read[m.id];save();mk.classList.toggle('done',!!read[m.id]);mk.textContent=read[m.id]?'Gelezen':'Markeer als gelezen'};
+ (INIT[m.id]||(()=>{}))();
+}
+
+function results(term){
+ const t=term.toLowerCase();
+ const hits=M.filter(m=>(m.t+' '+m.k+' '+strip(m.h)).toLowerCase().includes(t));
+ app.className='band';
+ app.innerHTML=`<article class="page"><h1>Zoeken: ${term.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}</h1>${hits.length?`<ul class="route">${hits.map(m=>`<li><span><a href="#${m.id}">${m.t}</a><br><span class="src">${m.k}</span></span></li>`).join('')}</ul>`:'<p class="lead">Niets gevonden. Probeer een ander woord, of kijk op de <a href="#">startpagina</a>.</p>'}</article>`;
+}
+
+/* ---------- interactieve onderdelen ---------- */
+const INIT={
+ praktisch(){
+  const segs=[['veld','2026-01-01','2026-01-31','#8a5a35'],['techniek','2026-02-01','2026-02-09','#1f6a8a'],['pauze','2026-02-10','2026-02-23','#b9c2bb'],['weg','2026-02-24','2026-07-19','#cf2329'],['vakantie','2026-07-20','2026-08-16','#b9c2bb'],['weg','2026-08-17','2026-09-20','#cf2329'],['veld','2026-09-21','2026-12-31','#8a5a35']];
+  const day=s=>{const [y,mo,d]=s.split('-').map(Number);return new Date(y,mo-1,d)};
+  const tot=(day('2026-12-31')-day('2026-01-01'))/864e5+1;
+  const el=document.getElementById('seasonbar');
+  el.innerHTML=`<div class="sbar">${segs.map(([n,a,b,c])=>{const w=((day(b)-day(a))/864e5+1)/tot*100;return `<div style="width:${w}%;background:${c};color:${c==='#b9c2bb'?'#222':'#fff'}" title="${n}">${w>9?n:''}</div>`}).join('')}</div>
+  <div class="months">${['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'].map(m=>`<span>${m}</span>`).join('')}</div>
+  <div class="legend"><span><i style="background:#8a5a35"></i>Veldrijden</span><span><i style="background:#1f6a8a"></i>Techniek en zaal</span><span><i style="background:#cf2329"></i>Weg</span><span><i style="background:#b9c2bb"></i>Pauze of vakantie</span></div>`;
+ },
+ verzet(){
+  document.getElementById('vtab').innerHTML=VERZET.map(r=>`<tr><td>${r.m}</td><td>${r.v||'–'}</td><td class="n">${r.w.toFixed(2).replace('.',',')} m</td><td class="n">${r.c.toFixed(2).replace('.',',')} m</td></tr>`).join('');
+  const t=document.getElementById('vtool');
+  t.innerHTML=`<div><label for="vc">Categorie</label><select id="vc">${VERZET.map((r,i)=>`<option value="${i}" ${i===2?'selected':''}>${r.m}${r.v?' / '+r.v:''}</option>`).join('')}</select>
+  <label>Discipline</label><div class="seg"><label><input type="radio" name="vd" value="w" checked><span>Weg</span></label><label><input type="radio" name="vd" value="c"><span>Veld</span></label></div>
+  <label for="vb">Tanden grootste blad voor</label><input id="vb" type="number" min="20" max="60" value="46" inputmode="numeric">
+  <label for="vt">Tanden kleinste tandwiel achter</label><input id="vt" type="number" min="9" max="40" value="17" inputmode="numeric">
+  <label for="vw">Wiel en band</label><select id="vw">${WIELEN.map((w,i)=>`<option value="${i}">${w.t} (± ${w.o.toFixed(2).replace('.',',')} m)</option>`).join('')}</select></div>
+  <div class="res" aria-live="polite" id="vres"></div>`;
+  const calc=()=>{
+   const c=VERZET[+document.getElementById('vc').value];const disc=document.querySelector('[name=vd]:checked').value;
+   const max=disc==='w'?c.w:c.c;const b=+document.getElementById('vb').value,tt=+document.getElementById('vt').value;const o=WIELEN[+document.getElementById('vw').value].o;
+   const out=document.getElementById('vres');
+   if(!(b>0&&tt>0)){out.innerHTML='<p>Vul het aantal tanden in.</p>';return}
+   const v=b/tt*o,ok=v<=max,minT=Math.ceil(b*o/max-1e-9);
+   const pct=Math.min(v/(max*1.15),1)*100,mk=max/(max*1.15)*100;
+   out.innerHTML=`<div class="src">Jouw verzet</div><div class="big">${v.toFixed(2).replace('.',',')} m</div>
+   <div class="meter"><i style="width:${pct}%;background:${ok?'var(--green)':'var(--red)'}"></i><em style="left:${mk}%"></em></div>
+   <div class="src">Maximum ${c.m}, ${disc==='w'?'weg':'veld'}: ${max.toFixed(2).replace('.',',')} m</div>
+   <p class="verdict ${ok?'good':'bad'}">${ok?'Binnen de regels':'Te zwaar'}</p>
+   <p>Met een blad van ${b} tanden moet het kleinste tandwiel achter minstens <b>${minT} tanden</b> hebben.</p>`;
+  };
+  t.addEventListener('input',calc);t.addEventListener('change',calc);calc();
+ },
+ kleding(){
+  const t=document.getElementById('ktool');
+  t.innerHTML=`<div><label for="kt">Temperatuur: <span id="ktv">8</span> °C</label><input id="kt" type="range" min="-5" max="32" value="8">
+  <label>Weer</label><div class="seg"><label><input type="checkbox" id="kr"><span>Regen</span></label><label><input type="checkbox" id="kw"><span>Harde wind</span></label></div>
+  <label>Soort training</label><div class="seg"><label><input type="radio" name="kd" value="w"><span>Weg</span></label><label><input type="radio" name="kd" value="v" checked><span>Veld</span></label></div></div>
+  <div class="res" aria-live="polite" id="kres"></div>`;
+  const calc=()=>{
+   const T=+document.getElementById('kt').value,R=document.getElementById('kr').checked,W=document.getElementById('kw').checked,V=document.querySelector('[name=kd]:checked').value==='v';
+   document.getElementById('ktv').textContent=T;
+   const f=T-(W?3:0)-(R?2:0);
+   const L=[];
+   L.push(['Boven',f>=20?'Korte mouwen shirt':f>=15?'Korte mouwen + armstukken of dun ondershirt':f>=10?'Ondershirt + shirt lange mouw':f>=4?'Warm ondershirt + winterjack':'Warm ondershirt + extra laag + winterjack']);
+   L.push(['Benen',f>=17?'Korte broek':f>=12?'Korte broek + kniestukken':'Lange broek of beenstukken']);
+   L.push(['Handen',f>=16?'Korte handschoenen':f>=8?'Dunne lange handschoenen':'Winterhandschoenen']);
+   L.push(['Hoofd',f>=10?'Helm (en pet of buff tegen de zon als het warm is)':f>=3?'Dunne muts of buff onder de helm':'Muts die de oren bedekt + buff om de nek']);
+   L.push(['Voeten',V?'Crossschoenen met noppen'+(f<10?' + warme sokken':''):f>=10?'Gewone sokken':'Warme sokken + overschoenen']);
+   if(R)L.push(['Regen','Licht regenjack']);
+   if(W)L.push(['Wind','Windvest of windjack']);
+   if(V)L.push(['In de tas','Complete set droge kleding, handdoek, plastic zak']);
+   let note='';
+   if(T>=25)note=`<div class="box warn" style="margin:10px 0 0"><p><strong>Warm!</strong> Extra drinken en koelen. Lees <a href="#hitte">Hitte</a>.</p></div>`;
+   else if(T<=2)note=`<div class="box warn" style="margin:10px 0 0"><p><strong>Kans op gladheid.</strong> Bij ijzel of sneeuw geen wegtraining. Lees <a href="#kou">Kou</a>.</p></div>`;
+   document.getElementById('kres').innerHTML=`<div class="src">Advies bij</div><div class="big">${T} °C${R?' regen':''}</div><ul>${L.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>${note}`;
+  };
+  t.addEventListener('input',calc);t.addEventListener('change',calc);calc();
+ },
+ woorden(){document.getElementById('glos').innerHTML=WOORDEN.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')},
+ ziek(){
+  const Q=[
+   {q:'Heeft je kind koorts (38 °C of hoger), of voelt het zich koortsig?',ja:'stop',jaT:'Niet sporten. Je kind mag weer meedoen als het minstens 24 uur koortsvrij is zonder koortsremmers. Begin daarna rustig.'},
+   {q:'Zijn er klachten onder de nek? Hoesten vanuit de borst, spierpijn, benauwd, buikpijn, diarree of braken?',ja:'stop',jaT:'Niet sporten. Eerst uitzieken, daarna rustig opbouwen.'},
+   {q:'Heeft je kind corona of een andere besmettelijke ziekte?',ja:'stop',jaT:'Thuisblijven zolang je kind ziek is, en het actuele advies van het RIVM of de huisarts volgen.'},
+   {q:'Zijn er alleen klachten boven de nek, zoals een snotneus of lichte keelpijn?',ja:'mild',jaT:'Rustig meetrainen kan. Meld het bij de trainer en stop als het slechter wordt.'}
+  ];
+  const el=document.getElementById('ztool');
+  const go=i=>{
+   if(i>=Q.length){el.innerHTML=`<div><p class="verdict good">Welkom op de training!</p><p>Geen klachten: lekker fietsen.</p><button class="btn" id="zr">Opnieuw</button></div>`;document.getElementById('zr').onclick=()=>go(0);return}
+   el.innerHTML=`<div><div class="src">Vraag ${i+1} van ${Q.length}</div><p class="q">${Q[i].q}</p><div class="cta"><button class="btn" id="zj">Ja</button><button class="btn" id="zn">Nee</button></div></div>`;
+   document.getElementById('zj').onclick=()=>{el.innerHTML=`<div><p class="verdict ${Q[i].ja==='stop'?'bad':'good'}">${Q[i].ja==='stop'?'Niet sporten':'Rustig meedoen'}</p><p>${Q[i].jaT}</p><button class="btn" id="zr">Opnieuw</button></div>`;document.getElementById('zr').onclick=()=>go(0)};
+   document.getElementById('zn').onclick=()=>go(i+1);
+  };
+  go(0);
+ }
+};
+
+function show(){
+ const id=decodeURIComponent(location.hash.slice(1));
+ if(id==='route')route();else if(byId[id])page(byId[id]);else home();
+ document.title=(byId[id]?byId[id].t+' | ':'')+'Welkomstpakket De Jonge Renner';
+ window.scrollTo(0,0);
+}
+let tmr;
+q.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const v=q.value.trim();if(v.length>=2)results(v);else show()},150)});
+window.addEventListener('hashchange',()=>{q.value='';show()});
+show();
+}
+</script>
+</body>
+</html>
