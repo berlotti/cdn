@@ -1,0 +1,328 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>POHV_LIN-InformationDeliverySpecification</ids:title>
+    <ids:copyright>POHV</ids:copyright>
+    <ids:version>2.0</ids:version>
+    <ids:description>Losse inventaris: verplaatsbare inrichting. Of losse inventaris gemodelleerd wordt, volgt uit de opdracht; als het gemodelleerd is, gelden deze eisen. Dit bestand geldt voor objecten met NL-SfB-hoofdgroep 8 (Stuff in het model van Stewart Brand). INDELING: De POHV IDS-set bestaat uit zes bestanden, ingedeeld naar de 'shearing layers' van Stewart Brand: ALG (algemeen: project, georeferentie, gebouw, bouwlagen, ruimtes, BAG), TER (terrein / site), CBK (constructie + bouwkundig / structure + skin), INS (installaties / services), VIN (vaste inrichting / space plan) en LIN (losse inventaris / stuff). Welk bestand voor een object geldt, volgt uit de NL-SfB-hoofdgroep van het object: 1 t/m 4 = CBK, 5 en 6 = INS, 7 = VIN, 8 = LIN, 9 = TER. Daarom staat de NL-SfB-code in de toepasbaarheid (applicability) van elke specificatie. ALG bevat een vangnet-specificatie die voor alle fysieke objecten een geldige NL-SfB-code eist, zodat een object zonder (juiste) code niet ongemerkt buiten de controle valt. Het vangnet omvat alle concrete IFC4-subtypen van IfcBuildingElement, IfcDistributionElement en IfcFurnishingElement, plus IfcGeographicElement, IfcCivilElement, IfcElementAssembly, IfcTransportElement en IfcDiscreteAccessory (116 klassen; IDS 1.0 neemt geen subtypen mee, daarom zijn ze allemaal expliciet genoemd). Niet in het vangnet: sparingen, virtuele elementen, bevestigingsmiddelen, wapening en bouwdeelonderdelen. | CLASSIFICATIE: Elk fysiek object heeft (1) een 4-cijferige NL-SfB-code (bijv. 21.12) als IfcClassificationReference.Identification binnen de classificatie met de naam 'NL-SfB' (alleen de code, zonder toevoegingen), en (2) de 6-cijferige NL-SfB-code uit NEN 2767 zonder puntjes (bijv. 211201) in de eigenschap Onderhoud.NEN2767. De eerste vier cijfers van de 6-cijferige code moeten gelijk zijn aan de 4-cijferige code; dat is niet in IDS uit te drukken en moet apart gecontroleerd worden. | MODELLEERREGEL: In principe wordt alles gemodelleerd wat niet in een kubus van 10 x 10 x 10 cm past. Kleinere objecten, zoals wandcontactdozen, schakelaars, inbouwdozen en kleine sensoren of melders (bijv. rookmelders, aanwezigheidsdetectoren, handmelders), hoeven niet in IFC gemodelleerd te worden. Worden ze wel gemodelleerd, dan gelden de eisen uit deze IDS. Lange, dunne objecten (leidingen, kabelgoten, profielen) passen niet in die kubus en worden dus wel gemodelleerd.</ids:description>
+    <ids:author>leon@bthings.nl</ids:author>
+    <ids:date>2026-12-09</ids:date>
+    <ids:purpose>MJOP-C component L (losse inventaris) voor scholen</ids:purpose>
+    <ids:milestone>alle fases – voorproject aanpak nog fase specifiek te maken</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification name="Los meubilair" ifcVersion="IFC4" identifier="LIN-01" description="Tafels, stoelen, kasten, bureaus en overig los meubilair (NL-SfB 81.xx t/m 86.xx).">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCFURNITURE" />
+              <xs:enumeration value="IFCFURNISHINGELEMENT" />
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+        <ids:classification>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="8[0-9]\.[0-9]{2}" />
+            </xs:restriction>
+          </ids:value>
+          <ids:system>
+            <ids:simpleValue>NL-SfB</ids:simpleValue>
+          </ids:system>
+        </ids:classification>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute cardinality="required" instructions="Verplicht: de plaatsing van het element">
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute cardinality="required" instructions="Verplicht: de vorm (geometrie) van het element">
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:property dataType="IFCBOOLEAN" cardinality="optional" instructions="Losse inventaris is niet ingebouwd (false)">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_FurnitureTypeCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>IsBuiltIn</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <ids:simpleValue>false</ids:simpleValue>
+          </ids:value>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="optional" instructions="Conditiescore volgens NEN 2767 (1 t/m 6)">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_Condition</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>AssessmentCondition</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCDATE" cardinality="optional" instructions="Datum van de conditiemeting">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_Condition</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>AssessmentDate</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:date">
+              <xs:minExclusive value="2000-01-01" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required" instructions="De zes-cijferige NL-SfB-code uit NEN 2767, zonder puntjes (hoofdgroep 8). De eerste vier cijfers zijn gelijk aan de 4-cijferige NL-SfB-classificatie.">
+          <ids:propertySet>
+            <ids:simpleValue>Onderhoud</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NEN2767</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="8[0-9][0-9]{4}" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+        <ids:material cardinality="required" instructions="Het materiaal van het element" />
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification name="Los systeemmeubilair" ifcVersion="IFC4" identifier="LIN-02" description="Verplaatsbare werkbladen en paneelsystemen.">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSYSTEMFURNITUREELEMENT</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:classification>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="8[0-9]\.[0-9]{2}" />
+            </xs:restriction>
+          </ids:value>
+          <ids:system>
+            <ids:simpleValue>NL-SfB</ids:simpleValue>
+          </ids:system>
+        </ids:classification>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute cardinality="required" instructions="Verplicht: de plaatsing van het element">
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute cardinality="required" instructions="Verplicht: de vorm (geometrie) van het element">
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:property dataType="IFCLABEL" cardinality="optional" instructions="Conditiescore volgens NEN 2767 (1 t/m 6)">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_Condition</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>AssessmentCondition</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCDATE" cardinality="optional" instructions="Datum van de conditiemeting">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_Condition</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>AssessmentDate</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:date">
+              <xs:minExclusive value="2000-01-01" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required" instructions="De zes-cijferige NL-SfB-code uit NEN 2767, zonder puntjes (hoofdgroep 8). De eerste vier cijfers zijn gelijk aan de 4-cijferige NL-SfB-classificatie.">
+          <ids:propertySet>
+            <ids:simpleValue>Onderhoud</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NEN2767</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="8[0-9][0-9]{4}" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+        <ids:material cardinality="required" instructions="Het materiaal van het element" />
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification name="Losse apparatuur" ifcVersion="IFC4" identifier="LIN-03" description="Losse keukenapparatuur, digiborden en overige verplaatsbare apparatuur.">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCELECTRICAPPLIANCE" />
+              <xs:enumeration value="IFCAUDIOVISUALAPPLIANCE" />
+              <xs:enumeration value="IFCCOMMUNICATIONSAPPLIANCE" />
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+        <ids:classification>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="8[0-9]\.[0-9]{2}" />
+            </xs:restriction>
+          </ids:value>
+          <ids:system>
+            <ids:simpleValue>NL-SfB</ids:simpleValue>
+          </ids:system>
+        </ids:classification>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute cardinality="required" instructions="Verplicht: de plaatsing van het element">
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute cardinality="required" instructions="Verplicht: de vorm (geometrie) van het element">
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:property dataType="IFCLABEL" cardinality="optional" instructions="Fabrikant">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_ManufacturerTypeInformation</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>Manufacturer</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="optional" instructions="Type/model">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_ManufacturerTypeInformation</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>ModelLabel</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="optional" instructions="Bouwjaar (jjjj), nodig voor de restlevensduur in het MJOP">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_ManufacturerTypeInformation</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>ProductionYear</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="[0-9]{4}" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="optional" instructions="Conditiescore volgens NEN 2767 (1 t/m 6)">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_Condition</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>AssessmentCondition</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCDATE" cardinality="optional" instructions="Datum van de conditiemeting">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_Condition</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>AssessmentDate</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:date">
+              <xs:minExclusive value="2000-01-01" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required" instructions="De zes-cijferige NL-SfB-code uit NEN 2767, zonder puntjes (hoofdgroep 8). De eerste vier cijfers zijn gelijk aan de 4-cijferige NL-SfB-classificatie.">
+          <ids:propertySet>
+            <ids:simpleValue>Onderhoud</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NEN2767</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="8[0-9][0-9]{4}" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification name="Stoffering en overige inventaris" ifcVersion="IFC4" identifier="LIN-04" description="Gordijnen, losse vloerbedekking en overige losse inventaris (NL-SfB 82.xx).">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCCOVERING" />
+              <xs:enumeration value="IFCBUILDINGELEMENTPROXY" />
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+        <ids:classification>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="8[0-9]\.[0-9]{2}" />
+            </xs:restriction>
+          </ids:value>
+          <ids:system>
+            <ids:simpleValue>NL-SfB</ids:simpleValue>
+          </ids:system>
+        </ids:classification>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute cardinality="required" instructions="Verplicht: de plaatsing van het element">
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute cardinality="required" instructions="Verplicht: de vorm (geometrie) van het element">
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:property dataType="IFCLABEL" cardinality="optional" instructions="Conditiescore volgens NEN 2767 (1 t/m 6)">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_Condition</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>AssessmentCondition</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCDATE" cardinality="optional" instructions="Datum van de conditiemeting">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_Condition</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>AssessmentDate</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:date">
+              <xs:minExclusive value="2000-01-01" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required" instructions="De zes-cijferige NL-SfB-code uit NEN 2767, zonder puntjes (hoofdgroep 8). De eerste vier cijfers zijn gelijk aan de 4-cijferige NL-SfB-classificatie.">
+          <ids:propertySet>
+            <ids:simpleValue>Onderhoud</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NEN2767</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="8[0-9][0-9]{4}" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+        <ids:material cardinality="required" instructions="Het materiaal van het element" />
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>

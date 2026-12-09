@@ -1,0 +1,840 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>POHV_ALG-InformationDeliverySpecification</ids:title>
+    <ids:copyright>POHV</ids:copyright>
+    <ids:version>2.0</ids:version>
+    <ids:description>Algemeen: basis voor alle informatiemodellen (project, georeferentie, perceel, gebouw, bouwlagen, gebruiksfuncties, ruimtes en BAG-verblijfsobjecten) plus de vangnet-eis dat alle fysieke objecten een 4- en 6-cijferige NL-SfB-code hebben. Alleen IFC4 (op verzoek van scanbedrijven). INDELING: De POHV IDS-set bestaat uit zes bestanden, ingedeeld naar de 'shearing layers' van Stewart Brand: ALG (algemeen: project, georeferentie, gebouw, bouwlagen, ruimtes, BAG), TER (terrein / site), CBK (constructie + bouwkundig / structure + skin), INS (installaties / services), VIN (vaste inrichting / space plan) en LIN (losse inventaris / stuff). Welk bestand voor een object geldt, volgt uit de NL-SfB-hoofdgroep van het object: 1 t/m 4 = CBK, 5 en 6 = INS, 7 = VIN, 8 = LIN, 9 = TER. Daarom staat de NL-SfB-code in de toepasbaarheid (applicability) van elke specificatie. ALG bevat een vangnet-specificatie die voor alle fysieke objecten een geldige NL-SfB-code eist, zodat een object zonder (juiste) code niet ongemerkt buiten de controle valt. Het vangnet omvat alle concrete IFC4-subtypen van IfcBuildingElement, IfcDistributionElement en IfcFurnishingElement, plus IfcGeographicElement, IfcCivilElement, IfcElementAssembly, IfcTransportElement en IfcDiscreteAccessory (116 klassen; IDS 1.0 neemt geen subtypen mee, daarom zijn ze allemaal expliciet genoemd). Niet in het vangnet: sparingen, virtuele elementen, bevestigingsmiddelen, wapening en bouwdeelonderdelen. | CLASSIFICATIE: Elk fysiek object heeft (1) een 4-cijferige NL-SfB-code (bijv. 21.12) als IfcClassificationReference.Identification binnen de classificatie met de naam 'NL-SfB' (alleen de code, zonder toevoegingen), en (2) de 6-cijferige NL-SfB-code uit NEN 2767 zonder puntjes (bijv. 211201) in de eigenschap Onderhoud.NEN2767. De eerste vier cijfers van de 6-cijferige code moeten gelijk zijn aan de 4-cijferige code; dat is niet in IDS uit te drukken en moet apart gecontroleerd worden. | MODELLEERREGEL: In principe wordt alles gemodelleerd wat niet in een kubus van 10 x 10 x 10 cm past. Kleinere objecten, zoals wandcontactdozen, schakelaars, inbouwdozen en kleine sensoren of melders (bijv. rookmelders, aanwezigheidsdetectoren, handmelders), hoeven niet in IFC gemodelleerd te worden. Worden ze wel gemodelleerd, dan gelden de eisen uit deze IDS. Lange, dunne objecten (leidingen, kabelgoten, profielen) passen niet in die kubus en worden dus wel gemodelleerd.</ids:description>
+    <ids:author>lex@vdcbase.com</ids:author>
+    <ids:date>2026-12-09</ids:date>
+    <ids:purpose>POHV basishandboek (ruimtes) en classificatie van alle objecten</ids:purpose>
+    <ids:milestone>alle fases – voorproject aanpak nog fase specifiek te maken</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification ifcVersion="IFC4" name="Project" identifier="Project" description="Een informatiemodel moet de IFCPROJECT bevatten zodat men de representationcontext heeft waar men t.o.v. IFCMAPCONVERSION de Local placement gedaan kan worden." instructions="Zie https://www.researchgate.net/figure/The-full-geo-referencing-model-for-IFC_fig8_351907369  The full geo-referencing model for IFC.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCPROJECT</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute cardinality="optional" instructions="Naam&#10;Voorbeeld: voortgezet onderwijs">
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="2" />
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute cardinality="optional" instructions="Toelichting&#10;Voorbeeld: basisschool met kinderdagverblijf">
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="2" />
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute cardinality="required" instructions="Voorbeeld: m of mm (gebouwen zijn gebruikelijk in mm en de georeferentie in m) er zijn er dus 2 in IFC files.)">
+          <ids:name>
+            <ids:simpleValue>UnitsInContext</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:property dataType="IFCLABEL" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/ProjectInvestmentEstimate" cardinality="optional" instructions="Stichtingskosten: NEN2699 Niveau 1 : A t/m G&#10;Voorbeeld: 1000000">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_ProjectCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>ProjectInvestmentEstimate</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="GeoreferentieProjectedCRS" identifier="GeoreferentieProjectedCRS" description="Een informatiemodel moet de IFCPROJECTEDCRS met attribuut VerticalDatum EPSG:7415 (RD+NAP)of EPSG:28992 (RD) én EPSG:5709 (NAP)" instructions="Deze CRS-eis geldt voor Nederlandse projecten waarbij de omvang van het project i.c.m. de kromming van de aarde geen probleem oplevert. Als dit niet geldt dan is het ook mogelijk om eventueel IfcGeographicCRS en/of andere EPSG te gebruiken.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCPROJECTEDCRS</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="EPSG:7415" />
+              <xs:enumeration value="EPSG:28992" />
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute cardinality="required" instructions="Doel coördinatenstelsel waarin het BIM-model geplaatst wordt. EPSG 7415&#10;Het attribuut TargetCRS voor Nederlandse indiening heeft als verplichte waarde een IfcProjectedCRS met attribuut VerticalDatum EPSG:7415 (RD+NAP)of EPSG:28992 (RD) én EPSG:5709 (NAP)&#10;https://www.opengis.net/def/crs/EPSG/0/28992">
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="EPSG:7415" />
+              <xs:enumeration value="EPSG:28992" />
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="GeoreferentieMapConversion" identifier="GeoreferentieMapConversion" description="Een informatiemodel moet de IFCClass IFCMAPCONVERSION bevatten met de attributen SourceCRS, TargetCRS, Easting, Northing, OrthogonalHeight, XAxisAbscissa, XAxisOrdinate en Scale ingevuld." instructions="Deze CRS-eis geldtDeze CRS-eis geldt alleen voor Nederlandse projecten waarbij de omvang van het project i.c.m. de kromming van de aarde geen probleem oplevert. Als dit niet geldt dan is het ook mogelijk om eventueel IfcGeographicCRS en/of andere EPSG te gebruiken.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCMAPCONVERSION</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute cardinality="required" instructions="Verplaatsing in Oostrichting om het BIM-model op de goede plek te krijgen.&#10;Voorbeeld: 92370.710706">
+          <ids:name>
+            <ids:simpleValue>Eastings</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute cardinality="required" instructions="Verplaatsing in Noordrichting om het BIM-model op de goede plek te krijgen.&#10;Voorbeeld: 437455.379788">
+          <ids:name>
+            <ids:simpleValue>Northings</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute cardinality="required" instructions="Verplaatsing in Hoogterichting om het BIM-model op de goede plek te krijgen.&#10;Voorbeeld: 1.3092">
+          <ids:name>
+            <ids:simpleValue>OrthogonalHeight</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute cardinality="required" instructions="Specificeert de waarde langs de oostelijke as van het eindpunt van een vector die de positie van de lokale x-as van het engineering coördinaatreferentiesysteem aangeeft.&#10;Voorbeeld: 0.8">
+          <ids:name>
+            <ids:simpleValue>XAxisAbscissa</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute cardinality="required" instructions="Specificeert de waarde langs de oostelijke as van het eindpunt van een vector die de positie van de lokale x-as van het engineering coördinaatreferentiesysteem aangeeft.&#10;Voorbeeld: 0.1">
+          <ids:name>
+            <ids:simpleValue>XAxisOrdinate</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute cardinality="required" instructions="Schaal van eenheden in BIM-model t.o.v. eenheden in target CRS&#10;Voorbeeld: 1/0.001">
+          <ids:name>
+            <ids:simpleValue>Scale</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="Site" identifier="Site">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSITE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute cardinality="required">
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute cardinality="required">
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute cardinality="required">
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:property dataType="IFCBOOLEAN" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/IsPermanentID" cardinality="optional">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_LandRegistration</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>IsPermanentID</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <ids:simpleValue>true</ids:simpleValue>
+          </ids:value>
+        </ids:property>
+        <ids:property dataType="IFCIDENTIFIER" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/LandID" cardinality="optional" instructions="identificatieLokaalID uit Pset_LandRegistration&#10;voorbeeld: 19650000670000">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_LandRegistration</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>LandID</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCIDENTIFIER" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/LandTitleID" cardinality="optional">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_LandRegistration</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>LandTitleID</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="Gebouw" identifier="Pand" instructions="Specificatie voor een pand. Een pand kan meerdere panddelen hebben.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCBUILDING</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>CompositionType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="ELEMENT" />
+              <xs:enumeration value="COMPLEX" />
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute cardinality="required">
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:property dataType="IFCIDENTIFIER" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/BuildingID" cardinality="required" instructions="BAG-Pand-ID &#10;Bijvoorbeeld 0758100000056184 ">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>BuildingID</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCBOOLEAN" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/IsPermanentID" cardinality="required" instructions="Als Building ID het BAGPAND ID is, dan staat de IsPermanentID op True">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>IsPermanentID</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLOGICAL" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/IsLandmarked" cardinality="optional" instructions="Zet dit op ja (TRUE)  wanneer het gebouw een monument is">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>IsLandmarked</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/YearOfConstruction" cardinality="required" instructions="Vul hier hiet BAG 'Oorspronkelijk bouwjaar' in. Bijvoorbeeld '1978'.&#10;">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>YearOfConstruction</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required" instructions="Vul hier het BAG 'Gebruiksdoel' in. Bijvoorbeeld 'Onderwijsfunctie'. ">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingUse</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>MarketCategory</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required" instructions="Vul hier de status van het BAG pand in. Let op, niet van het gebruiksobject, maar van het Pand. Voorbeeld 'Pand in Gebruik'. &#10;">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingUse</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>PlanningControlStatus</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="Bouwlaag" identifier="Bouwlaag" instructions="Een model voor de onderwijshuisvesting dient minimaal 1 IfcBuildingStorey te hebben met de attributen Name, Objecttype, Longname">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCBUILDINGSTOREY</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:partOf relation="IFCRELAGGREGATES" cardinality="required">
+          <ids:entity>
+            <ids:name>
+              <ids:simpleValue>IFCBUILDING</ids:simpleValue>
+            </ids:name>
+          </ids:entity>
+        </ids:partOf>
+        <ids:attribute cardinality="required" instructions="Conform lijst BIM basis ILS">
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="-9 kelder" />
+              <xs:enumeration value="-8 kelder" />
+              <xs:enumeration value="-7 kelder" />
+              <xs:enumeration value="-6 kelder" />
+              <xs:enumeration value="-5 kelder" />
+              <xs:enumeration value="-4 kelder" />
+              <xs:enumeration value="-3 kelder" />
+              <xs:enumeration value="-2 kelder" />
+              <xs:enumeration value="-1 kelder" />
+              <xs:enumeration value="00 begane grond" />
+              <xs:enumeration value="01 eerste verdieping" />
+              <xs:enumeration value="02 tweede verdieping" />
+              <xs:enumeration value="03 derde verdieping" />
+              <xs:enumeration value="04 vierde verdieping" />
+              <xs:enumeration value="05 vijfde verdieping" />
+              <xs:enumeration value="06 zesde verdieping" />
+              <xs:enumeration value="07 zevende verdieping" />
+              <xs:enumeration value="08 achtste verdieping" />
+              <xs:enumeration value="09 negende verdieping" />
+              <xs:enumeration value="10 tiende verdieping" />
+              <xs:enumeration value="11 elfde verdieping" />
+              <xs:enumeration value="12 twaalfde verdieping" />
+              <xs:enumeration value="13 dertiende verdieping" />
+              <xs:enumeration value="14 veertiende verdieping" />
+              <xs:enumeration value="15 vijftiende verdieping" />
+              <xs:enumeration value="16 zestiende verdieping" />
+              <xs:enumeration value="17 zeventiende verdieping" />
+              <xs:enumeration value="18 achttiende verdieping" />
+              <xs:enumeration value="19 negentiende verdieping" />
+              <xs:enumeration value="20 twintigste verdieping" />
+              <xs:enumeration value="21 eenentwintigste verdieping" />
+              <xs:enumeration value="22 tweeentwintigste verdieping" />
+              <xs:enumeration value="23 drieentwintigste verdieping" />
+              <xs:enumeration value="24 vierentwintigste verdieping" />
+              <xs:enumeration value="25 vijfentwintigste verdieping" />
+              <xs:enumeration value="26 zesentwintigste verdieping" />
+              <xs:enumeration value="27 zevenentwintigste verdieping" />
+              <xs:enumeration value="28 achtentwintigste verdieping" />
+              <xs:enumeration value="29 negenentwintigste verdieping" />
+              <xs:enumeration value="30 dertigste verdieping" />
+              <xs:enumeration value="31 eenendertigste verdieping" />
+              <xs:enumeration value="32 tweeendertigste verdieping" />
+              <xs:enumeration value="33 drieendertigste verdieping" />
+              <xs:enumeration value="34 vierendertigste verdieping" />
+              <xs:enumeration value="35 vijfendertigste verdieping" />
+              <xs:enumeration value="36 zesendertigste verdieping" />
+              <xs:enumeration value="37 zevenendertigste verdieping" />
+              <xs:enumeration value="38 achtendertigste verdieping" />
+              <xs:enumeration value="39 negendertigste verdieping" />
+              <xs:enumeration value="40 veertigste verdieping" />
+              <xs:enumeration value="01 dak" />
+              <xs:enumeration value="02 dak" />
+              <xs:enumeration value="03 dak" />
+              <xs:enumeration value="04 dak" />
+              <xs:enumeration value="05 dak" />
+              <xs:enumeration value="06 dak" />
+              <xs:enumeration value="07 dak" />
+              <xs:enumeration value="08 dak" />
+              <xs:enumeration value="09 dak" />
+              <xs:enumeration value="10 dak" />
+              <xs:enumeration value="11 dak" />
+              <xs:enumeration value="12 dak" />
+              <xs:enumeration value="13 dak" />
+              <xs:enumeration value="14 dak" />
+              <xs:enumeration value="15 dak" />
+              <xs:enumeration value="16 dak" />
+              <xs:enumeration value="17 dak" />
+              <xs:enumeration value="18 dak" />
+              <xs:enumeration value="19 dak" />
+              <xs:enumeration value="20 dak" />
+              <xs:enumeration value="21 dak" />
+              <xs:enumeration value="22 dak" />
+              <xs:enumeration value="23 dak" />
+              <xs:enumeration value="24 dak" />
+              <xs:enumeration value="25 dak" />
+              <xs:enumeration value="26 dak" />
+              <xs:enumeration value="27 dak" />
+              <xs:enumeration value="28 dak" />
+              <xs:enumeration value="29 dak" />
+              <xs:enumeration value="30 dak" />
+              <xs:enumeration value="31 dak" />
+              <xs:enumeration value="32 dak" />
+              <xs:enumeration value="33 dak" />
+              <xs:enumeration value="34 dak" />
+              <xs:enumeration value="35 dak" />
+              <xs:enumeration value="36 dak" />
+              <xs:enumeration value="37 dak" />
+              <xs:enumeration value="38 dak" />
+              <xs:enumeration value="39 dak" />
+              <xs:enumeration value="40 dak" />
+              <xs:enumeration value="41 dak" />
+              <xs:enumeration value="01 top" />
+              <xs:enumeration value="02 top" />
+              <xs:enumeration value="03 top" />
+              <xs:enumeration value="04 top" />
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute cardinality="optional" instructions="Optioneel ruimte voor een langere naam">
+          <ids:name>
+            <ids:simpleValue>LongName</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="1" />
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+        <ids:property dataType="IFCBOOLEAN" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/EntranceLevel" cardinality="optional" instructions="Optioneel kan er een kenmerk worden meegegeven voor de entree bouwlaag">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingStoreyCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>EntranceLevel</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="Gebruiksfuncties" identifier="Gebruiksfunctie" instructions="Een gebruiksfunctie gaat vaak over meerdere ruimtes. Het kan zijn dat bepaalde ruimtes (zoals een gang) voor de helft in één gebruiksfunctie liggen (sport), en voor de andere helft in een andere gebruiksfunctie. Daarom worden gebruiksfuncties apart gemodelleerd met geometrie.  ">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSPATIALZONE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>PredefinedType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>OCCUPANCY</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute cardinality="optional" instructions="Gebruiksfunctie uit het POHV handboek.">
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Onderwijsfunctie" />
+              <xs:enumeration value="Sportfunctie" />
+              <xs:enumeration value="Kantoorfunctie" />
+              <xs:enumeration value="Bijeenkomstfunctie" />
+              <xs:enumeration value="Woonfunctie" />
+              <xs:enumeration value="Celfunctie" />
+              <xs:enumeration value="Gezondheidszorgfunctie" />
+              <xs:enumeration value="Industriefunctie" />
+              <xs:enumeration value="Logiesfunctie" />
+              <xs:enumeration value="Winkelfunctie" />
+              <xs:enumeration value="Overige gebruiksfunctie" />
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+        <ids:property dataType="IFCVOLUMEMEASURE" cardinality="required" instructions="Bruto inhoud volgens NEN 2610">
+          <ids:propertySet>
+            <ids:simpleValue>Qto_BodyGeometryValidation</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>GrossVolume</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCVOLUMEMEASURE" cardinality="required" instructions="Netto inhoud volgens NEN 2610">
+          <ids:propertySet>
+            <ids:simpleValue>Qto_BodyGeometryValidation</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NetVolume</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCAREAMEASURE" cardinality="required" instructions="Bruto oppervlakte volgens NEN 2610">
+          <ids:propertySet>
+            <ids:simpleValue>ePset_SpaceCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>GrossPlannedArea</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCAREAMEASURE" cardinality="required" instructions="Netto oppervlakte volgens NEN 2610.">
+          <ids:propertySet>
+            <ids:simpleValue>ePset_SpaceCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NetPlannedArea</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:double">
+              <xs:minExclusive value="0" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="Ruimtes" identifier="Ruimte" instructions="Dit zijn de individuele ruimtes.  Object met eigen geometrie is verplicht.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSPACE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:classification cardinality="required" instructions="ruimteSoort volgens het POHV handboek.">
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="Verblijfsruimte|Functieruimte|Verkeersruimte|Technische ruimte|Sanitaire ruimte" />
+            </xs:restriction>
+          </ids:value>
+          <ids:system>
+            <ids:simpleValue>PohvRuimteSoort</ids:simpleValue>
+          </ids:system>
+        </ids:classification>
+        <ids:attribute cardinality="required" instructions="Naam van de ruimte.">
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute cardinality="optional" instructions="Extra ruimte om een langere ruimte naam toe te voegen">
+          <ids:name>
+            <ids:simpleValue>LongName</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="6" />
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute cardinality="required" instructions="ruimteType uit het POHV handboek">
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Bergruimte" />
+              <xs:enumeration value="Bewegingsruimte (sporten)" />
+              <xs:enumeration value="Centraal hart" />
+              <xs:enumeration value="EHBO/kolfruimte" />
+              <xs:enumeration value="Instructieruimte (leren)" />
+              <xs:enumeration value="Kantine" />
+              <xs:enumeration value="Kantoorruimte (werken)" />
+              <xs:enumeration value="Kleedkamer" />
+              <xs:enumeration value="Leerplein" />
+              <xs:enumeration value="Ontmoetingsruimte (pauzeren)" />
+              <xs:enumeration value="Overige ruimten" />
+              <xs:enumeration value="Praktijkruimte (leren)" />
+              <xs:enumeration value="Sanitaire ruimte" />
+              <xs:enumeration value="Slaapruimte" />
+              <xs:enumeration value="Technische ruimte" />
+              <xs:enumeration value="Verkeersruimte" />
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+        <ids:property dataType="IFCLABEL" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/OccupancyType" cardinality="required" instructions="Hier komt de gebruiksfunctie van de ruimte. Toegestane waarden komen uit basishandboek POHV.">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_SpaceOccupancyRequirements</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>OccupancyType</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Onderwijsfunctie" />
+              <xs:enumeration value="Sportfunctie" />
+              <xs:enumeration value="Kantoorfunctie" />
+              <xs:enumeration value="Bijeenkomstfunctie" />
+              <xs:enumeration value="Woonfunctie" />
+              <xs:enumeration value="Celfunctie" />
+              <xs:enumeration value="Gezondheidszorgfunctie" />
+              <xs:enumeration value="Industriefunctie" />
+              <xs:enumeration value="Logiesfunctie" />
+              <xs:enumeration value="Winkelfunctie" />
+              <xs:enumeration value="Overige gebruiksfunctie" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+        <ids:property dataType="IFCAREAMEASURE" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/NetFloorArea" cardinality="required" instructions="Netto oppervlak volgens NEN 2580.">
+          <ids:propertySet>
+            <ids:simpleValue>Qto_SpaceBaseQuantities</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NetFloorArea</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCVOLUMEMEASURE" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/NetVolume" cardinality="required" instructions="Netto inhoud volgens NEN 2580.">
+          <ids:propertySet>
+            <ids:simpleValue>Qto_SpaceBaseQuantities</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NetVolume</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCAREAMEASURE" cardinality="required" instructions="Bruto oppervlak volgens NEN 2580.">
+          <ids:propertySet>
+            <ids:simpleValue>Qto_SpaceBaseQuantities</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>GrossFloorArea</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCVOLUMEMEASURE" cardinality="required" instructions="Bruto volume volgens NEN 2580.">
+          <ids:propertySet>
+            <ids:simpleValue>Qto_SpaceBaseQuantities</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>GrossVolume</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="Deel van Gebouw" identifier="Panddeel" instructions="Specificatie voor een panddeel. Een panddeel is altijd onderdeel van een Pand.">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCBUILDING</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>CompositionType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>PARTIAL</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:partOf relation="IFCRELAGGREGATES" cardinality="required" instructions="Een relatie naar het hoofd BAG object 'Pand'. Dit gebeurt door IfcRelAggregates vaan een IfcBuilding met type:COMPLEX. In sommige gevallen kan het ook verwijzen naar een IfcBuilding met type 'ELEMENT' (zie ook https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSpatialStructureElement.htm).">
+          <ids:entity>
+            <ids:name>
+              <ids:simpleValue>IFCBUILDING</ids:simpleValue>
+            </ids:name>
+          </ids:entity>
+        </ids:partOf>
+        <ids:attribute cardinality="required">
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:property dataType="IFCLABEL" uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/YearOfConstruction" cardinality="required" instructions="Vul hier hiet BAG 'Oorspronkelijk bouwjaar' in. Bijvoorbeeld '1978'.&#10;">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>YearOfConstruction</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required" instructions="Vul hier het gebruiksdoel in van het deel van het gebouw.">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingUse</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>MarketCategory</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="BAG Verblijfsgebieden" identifier="Verblijfsgebied (IfcZone)" description="BAG verblijfsgebieden zijn een verzameling van ruimtes (IFCSPACE). Deze worden dus niet apart ingetekend. " instructions=" Link de IfcSpace objecten aan het juist BAG verblijfsgebied middels IfcZone.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCZONE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCIDENTIFIER" cardinality="required" instructions="het BAG Verblijfsgebied Identificatienummer. Bijvoorbeeld '0758010000062840'">
+          <ids:propertySet>
+            <ids:simpleValue>Pset_ZoneCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>Reference</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required" instructions="BAG 'status'.">
+          <ids:propertySet>
+            <ids:simpleValue>ePset_Condition</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>AssessmentCondition</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Verblijfsobject gevormd" />
+              <xs:enumeration value="Niet gerealiseerd verblijfsobject" />
+              <xs:enumeration value="Verblijfsobject in gebruik (niet ingemeten)" />
+              <xs:enumeration value="Verblijfsobject in gebruik" />
+              <xs:enumeration value="Verblijfsobject ingetrokken" />
+              <xs:enumeration value="Verblijfsobject buiten gebruik" />
+              <xs:enumeration value="Verbouwing verblijfsobject" />
+              <xs:enumeration value="Verblijfsobject ten onrechte opgevoerd" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification name="Classificatie fysieke objecten" ifcVersion="IFC4" identifier="Classificatie" description="Elk fysiek object in het model heeft een 4-cijferige NL-SfB-code en de 6-cijferige NL-SfB-code uit NEN 2767. De NL-SfB-hoofdgroep bepaalt welk IDS-bestand verder geldt (1-4 CBK, 5-6 INS, 7 VIN, 8 LIN, 9 TER)." instructions="4-cijferig (bijv. 21.12) als IfcClassificationReference in classificatie 'NL-SfB'; 6-cijferig zonder puntjes (bijv. 211201) in Onderhoud.NEN2767. Modelleerregel: alles wat niet in een kubus van 10 x 10 x 10 cm past, wordt gemodelleerd.">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCACTUATOR" />
+              <xs:enumeration value="IFCAIRTERMINAL" />
+              <xs:enumeration value="IFCAIRTERMINALBOX" />
+              <xs:enumeration value="IFCAIRTOAIRHEATRECOVERY" />
+              <xs:enumeration value="IFCALARM" />
+              <xs:enumeration value="IFCAUDIOVISUALAPPLIANCE" />
+              <xs:enumeration value="IFCBEAM" />
+              <xs:enumeration value="IFCBEAMSTANDARDCASE" />
+              <xs:enumeration value="IFCBOILER" />
+              <xs:enumeration value="IFCBUILDINGELEMENTPROXY" />
+              <xs:enumeration value="IFCBURNER" />
+              <xs:enumeration value="IFCCABLECARRIERFITTING" />
+              <xs:enumeration value="IFCCABLECARRIERSEGMENT" />
+              <xs:enumeration value="IFCCABLEFITTING" />
+              <xs:enumeration value="IFCCABLESEGMENT" />
+              <xs:enumeration value="IFCCHILLER" />
+              <xs:enumeration value="IFCCHIMNEY" />
+              <xs:enumeration value="IFCCIVILELEMENT" />
+              <xs:enumeration value="IFCCOIL" />
+              <xs:enumeration value="IFCCOLUMN" />
+              <xs:enumeration value="IFCCOLUMNSTANDARDCASE" />
+              <xs:enumeration value="IFCCOMMUNICATIONSAPPLIANCE" />
+              <xs:enumeration value="IFCCOMPRESSOR" />
+              <xs:enumeration value="IFCCONDENSER" />
+              <xs:enumeration value="IFCCONTROLLER" />
+              <xs:enumeration value="IFCCOOLEDBEAM" />
+              <xs:enumeration value="IFCCOOLINGTOWER" />
+              <xs:enumeration value="IFCCOVERING" />
+              <xs:enumeration value="IFCCURTAINWALL" />
+              <xs:enumeration value="IFCDAMPER" />
+              <xs:enumeration value="IFCDISCRETEACCESSORY" />
+              <xs:enumeration value="IFCDISTRIBUTIONCHAMBERELEMENT" />
+              <xs:enumeration value="IFCDISTRIBUTIONCONTROLELEMENT" />
+              <xs:enumeration value="IFCDISTRIBUTIONELEMENT" />
+              <xs:enumeration value="IFCDISTRIBUTIONFLOWELEMENT" />
+              <xs:enumeration value="IFCDOOR" />
+              <xs:enumeration value="IFCDOORSTANDARDCASE" />
+              <xs:enumeration value="IFCDUCTFITTING" />
+              <xs:enumeration value="IFCDUCTSEGMENT" />
+              <xs:enumeration value="IFCDUCTSILENCER" />
+              <xs:enumeration value="IFCELECTRICAPPLIANCE" />
+              <xs:enumeration value="IFCELECTRICDISTRIBUTIONBOARD" />
+              <xs:enumeration value="IFCELECTRICFLOWSTORAGEDEVICE" />
+              <xs:enumeration value="IFCELECTRICGENERATOR" />
+              <xs:enumeration value="IFCELECTRICMOTOR" />
+              <xs:enumeration value="IFCELECTRICTIMECONTROL" />
+              <xs:enumeration value="IFCELEMENTASSEMBLY" />
+              <xs:enumeration value="IFCENERGYCONVERSIONDEVICE" />
+              <xs:enumeration value="IFCENGINE" />
+              <xs:enumeration value="IFCEVAPORATIVECOOLER" />
+              <xs:enumeration value="IFCEVAPORATOR" />
+              <xs:enumeration value="IFCFAN" />
+              <xs:enumeration value="IFCFILTER" />
+              <xs:enumeration value="IFCFIRESUPPRESSIONTERMINAL" />
+              <xs:enumeration value="IFCFLOWCONTROLLER" />
+              <xs:enumeration value="IFCFLOWFITTING" />
+              <xs:enumeration value="IFCFLOWINSTRUMENT" />
+              <xs:enumeration value="IFCFLOWMETER" />
+              <xs:enumeration value="IFCFLOWMOVINGDEVICE" />
+              <xs:enumeration value="IFCFLOWSEGMENT" />
+              <xs:enumeration value="IFCFLOWSTORAGEDEVICE" />
+              <xs:enumeration value="IFCFLOWTERMINAL" />
+              <xs:enumeration value="IFCFLOWTREATMENTDEVICE" />
+              <xs:enumeration value="IFCFOOTING" />
+              <xs:enumeration value="IFCFURNISHINGELEMENT" />
+              <xs:enumeration value="IFCFURNITURE" />
+              <xs:enumeration value="IFCGEOGRAPHICELEMENT" />
+              <xs:enumeration value="IFCHEATEXCHANGER" />
+              <xs:enumeration value="IFCHUMIDIFIER" />
+              <xs:enumeration value="IFCINTERCEPTOR" />
+              <xs:enumeration value="IFCJUNCTIONBOX" />
+              <xs:enumeration value="IFCLAMP" />
+              <xs:enumeration value="IFCLIGHTFIXTURE" />
+              <xs:enumeration value="IFCMEDICALDEVICE" />
+              <xs:enumeration value="IFCMEMBER" />
+              <xs:enumeration value="IFCMEMBERSTANDARDCASE" />
+              <xs:enumeration value="IFCMOTORCONNECTION" />
+              <xs:enumeration value="IFCOUTLET" />
+              <xs:enumeration value="IFCPILE" />
+              <xs:enumeration value="IFCPIPEFITTING" />
+              <xs:enumeration value="IFCPIPESEGMENT" />
+              <xs:enumeration value="IFCPLATE" />
+              <xs:enumeration value="IFCPLATESTANDARDCASE" />
+              <xs:enumeration value="IFCPROTECTIVEDEVICE" />
+              <xs:enumeration value="IFCPROTECTIVEDEVICETRIPPINGUNIT" />
+              <xs:enumeration value="IFCPUMP" />
+              <xs:enumeration value="IFCRAILING" />
+              <xs:enumeration value="IFCRAMP" />
+              <xs:enumeration value="IFCRAMPFLIGHT" />
+              <xs:enumeration value="IFCROOF" />
+              <xs:enumeration value="IFCSANITARYTERMINAL" />
+              <xs:enumeration value="IFCSENSOR" />
+              <xs:enumeration value="IFCSHADINGDEVICE" />
+              <xs:enumeration value="IFCSLAB" />
+              <xs:enumeration value="IFCSLABELEMENTEDCASE" />
+              <xs:enumeration value="IFCSLABSTANDARDCASE" />
+              <xs:enumeration value="IFCSOLARDEVICE" />
+              <xs:enumeration value="IFCSPACEHEATER" />
+              <xs:enumeration value="IFCSTACKTERMINAL" />
+              <xs:enumeration value="IFCSTAIR" />
+              <xs:enumeration value="IFCSTAIRFLIGHT" />
+              <xs:enumeration value="IFCSWITCHINGDEVICE" />
+              <xs:enumeration value="IFCSYSTEMFURNITUREELEMENT" />
+              <xs:enumeration value="IFCTANK" />
+              <xs:enumeration value="IFCTRANSFORMER" />
+              <xs:enumeration value="IFCTRANSPORTELEMENT" />
+              <xs:enumeration value="IFCTUBEBUNDLE" />
+              <xs:enumeration value="IFCUNITARYCONTROLELEMENT" />
+              <xs:enumeration value="IFCUNITARYEQUIPMENT" />
+              <xs:enumeration value="IFCVALVE" />
+              <xs:enumeration value="IFCWALL" />
+              <xs:enumeration value="IFCWALLELEMENTEDCASE" />
+              <xs:enumeration value="IFCWALLSTANDARDCASE" />
+              <xs:enumeration value="IFCWASTETERMINAL" />
+              <xs:enumeration value="IFCWINDOW" />
+              <xs:enumeration value="IFCWINDOWSTANDARDCASE" />
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:classification cardinality="required" instructions="4-cijferige NL-SfB-code, hoofdgroep 1 t/m 9">
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="[1-9][0-9]\.[0-9]{2}" />
+            </xs:restriction>
+          </ids:value>
+          <ids:system>
+            <ids:simpleValue>NL-SfB</ids:simpleValue>
+          </ids:system>
+        </ids:classification>
+        <ids:property dataType="IFCLABEL" cardinality="required" instructions="De zes-cijferige NL-SfB-code uit NEN 2767, zonder puntjes">
+          <ids:propertySet>
+            <ids:simpleValue>Onderhoud</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NEN2767</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="[1-9][0-9]{5}" />
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>
